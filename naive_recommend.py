@@ -21,7 +21,7 @@ if __name__ == '__main__':
     tool = dataProcess.Tool()
 
     dataset = tool.read_json(args.dataset)
-    tem_range = np.arange(0, args.tem, 0.5)
+    tem_range = np.arange(0, args.tem + 0.5, 0.5)
     dataset_length = len(dataset)
 
     for tem in tem_range:
