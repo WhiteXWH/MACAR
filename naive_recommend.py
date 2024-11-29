@@ -23,9 +23,14 @@ if __name__ == '__main__':
     dataset = tool.read_json(args.dataset)
     tem_range = np.arange(0, args.tem + 0.5, 0.5)
     dataset_length = len(dataset)
-
+    
+    if "APIBENCH-Q" in args.dataset:
+        dataset_type = "APIBENCH-Q"
+    else:
+        dataset_type = "New-Benchmark"
+        
     for tem in tem_range:
-        result_path = f"{args.output_dir}/P{args.prompt_type}-tem={tem}.json"
+        result_path = f"{args.output_dir}/P{args.prompt_type}-tem={tem}-{dataset_type}.json"
         result_length = tool.judge_path_is_exist(result_path)
         print("-" * 20 + f"The evaluation of P{args.prompt_type}-tem={tem} is running" + "-" * 20)
         for i, item in tqdm(enumerate(dataset), total=dataset_length, desc='Processing'):
