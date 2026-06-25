@@ -1,6 +1,6 @@
 The dataset and code for paper "Exploring ChatGPT’s Potential in Java API Method Recommendation: An Empirical Study".
 
-### Please fill the Key into "data/Key.yml". 
+### To run the project, please fill your api key into "data/Key.yaml". 
 
 ## RQ1
 
