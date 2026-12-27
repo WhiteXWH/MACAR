@@ -128,19 +128,10 @@ class Tool:
             return ".".join(dot_split[:-1] + ["<init>"])
         return method
 
-    @staticmethod
-    def hit_calculate(start, end, success_rate, pos, number, hits, tmp_map):
-        for i in range(start, end):
-            if pos[i] == 0:
-                pos[i] = number
-                success_rate[i] = 1
-            else:
-                pos[i] = min(pos[i], number)
-            tmp_map[i] += hits / number
-
-        return success_rate, pos, tmp_map
-
     def evaluate_(self, ground_truth, answer):
+
+        if isinstance(answer, str):
+            answer = answer.splitlines()
 
         gt_set = set()
         for api in ground_truth:
@@ -158,8 +149,12 @@ class Tool:
         if not gt_set:
             return [success_rate, tmp_mrr, tmp_map]
 
-        parsed_answers = []
-        for idx, raw_api in enumerate(answer):
+        seen_preds = set()
+        matched_gt = set()
+        hits = [0, 0, 0]
+        prev_rank = 0
+
+        for raw_api in answer:
             if not raw_api:
                 continue
             stripped = raw_api.lstrip(" \t*`")
@@ -167,8 +162,8 @@ class Tool:
             if not match:
                 continue
 
-            number = int(match.group(1))
-            if number < 1 or number > 10:
+            printed_rank = int(match.group(1))
+            if printed_rank < 1 or printed_rank > 10:
                 continue
 
             pred_api = self.remove_unnecessary_str(raw_api)
@@ -177,15 +172,11 @@ class Tool:
             if not pred_api:
                 continue
 
-            parsed_answers.append((number, idx, pred_api))
+            rank = max(prev_rank + 1, printed_rank)
+            if rank > 10:
+                break
+            prev_rank = rank
 
-        parsed_answers.sort(key=lambda x: (x[0], x[1]))
-
-        seen_preds = set()
-        matched_gt = set()
-        hits = [0, 0, 0]
-
-        for number, _, pred_api in parsed_answers:
             if pred_api in seen_preds:
                 continue
             seen_preds.add(pred_api)
@@ -193,14 +184,14 @@ class Tool:
             if pred_api in gt_set and pred_api not in matched_gt:
                 matched_gt.add(pred_api)
                 for j, k in enumerate(self.rank):
-                    if number <= k:
+                    if rank <= k:
                         if pos[j] == 0:
-                            pos[j] = number
+                            pos[j] = rank
                             success_rate[j] = 1
                         else:
-                            pos[j] = min(pos[j], number)
+                            pos[j] = min(pos[j], rank)
                         hits[j] += 1
-                        tmp_map[j] += hits[j] / number
+                        tmp_map[j] += hits[j] / rank
 
         tmp_map /= len(gt_set)
 

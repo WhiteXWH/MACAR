@@ -200,24 +200,23 @@ class Agent2StructCoT(BaseClass):
         if isinstance(answer, str):
             answer = answer.splitlines()
 
-        record = 0
-        in_fence = False
-        result = []
         for i, item in enumerate(answer):
             stripped = item.strip()
             if stripped.lower().startswith("```java") or stripped == "```":
-                record = i + 1
-                in_fence = True
-                break
-            elif "import" in item:
+                result = []
+                for line in answer[i + 1:]:
+                    if line.strip().startswith("```"):
+                        break
+                    result.append(line)
+                return "\n".join(result) + ("\n" if result else "")
+
+        record = 0
+        for i, item in enumerate(answer):
+            if item.strip().startswith("import "):
                 record = i
                 break
 
-        for i in range(record, len(answer)):
-            if in_fence and answer[i].strip().startswith("```"):
-                break
-            result.append(answer[i])
-
+        result = answer[record:]
         return "\n".join(result) + ("\n" if result else "")
 
 

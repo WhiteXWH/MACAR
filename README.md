@@ -24,7 +24,7 @@ python MACAR.py --model gpt-3.5-turbo-0125 --dataset data/APIBENCH-Q.json --outp
 ```
 Besides, you can use the results obtained from RQ1 as recommend list1, as shown below:
 ``` bash
-python MACAR.py --model gpt-3.5-turbo-0125 --dataset data/APIBENCH-Q.json --output_dir result/MACAR --agent1_answer_dir result/RQ1/P2-tem=0.0.json
+python MACAR.py --model gpt-3.5-turbo-0125 --dataset data/APIBENCH-Q.json --output_dir result/MACAR --agent1_answer_dir result/RQ1/P2-tem=0.0-APIBENCH-Q.json
 ``` 
 ### Calculate the result
 Running the following command will calculate the results and generate failure samples that ChatGPT could not solve in "result/fail_sample". 

@@ -62,7 +62,8 @@ if __name__ == '__main__':
                 api_answer_list = api_answer_list.splitlines()
             recommendation_list1 = ""
             for api in api_answer_list:
-                if len(api) > 0 and api[0].isdigit():
+                stripped = api.lstrip(" \t*`")
+                if stripped and stripped[0].isdigit():
                     recommendation_list1 += api + "\n"
             if not recommendation_list1:
                 recommendation_list1 = "\n".join(api_answer_list)
