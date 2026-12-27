@@ -1,5 +1,15 @@
 The dataset and code for paper "Exploring ChatGPT’s Potential in Java API Method Recommendation: An Empirical Study".
 
+## Updates & Bug Fixes
+
+Following community reproduction feedback (Issues #1–#3), we fixed the following implementation bugs in the repository:
+
+1. **Standard `MAP@K` evaluation (`util/dataProcess.py`)**: Rewrote `Tool.evaluate_` to iterate predictions in ascending rank order with strictly monotonic effective ranks (`1..10`), independent per-cutoff hit counters (`K = 3, 5, 10`), and deduplicated normalized ground truth.
+2. **Strict same-class constructor matching (`util/dataProcess.py`)**: Replaced the `"init" in method` substring check and `.isupper()` check in `Tool.check_constructor` with strict same-class constructor normalization (`Tool.normalize_constructor`) across `Class.Class`, `Class.<init>`, and `Class.__init__`.
+3. **Pipeline & prompt fixes (`MACAR.py`, `util/apiRecommendAgent.py`, `requirements.txt`, `README.md`)**: Fixed `--agent1_answer_dir` list-to-string conversion in `MACAR.py`, two-pass fenced code extraction in `Agent2StructCoT.get_java_code`, `Agent3` format spacing, `Agent1` non-overlapping few-shot example, `pyyaml` dependency naming, and `README.md` command paths.
+
+Re-evaluating the archived raw outputs with the fixed evaluator confirms that `Success Rate` and `MRR` are essentially unchanged, `MAP@10` adjusts slightly under strict rank-ordered calculation, and the paper's core conclusions remain consistent.
+
 ### To run the project, please fill your api key into "data/Key.yaml". 
 
 ## RQ1
@@ -50,13 +60,3 @@ The `result/` directory archives the original raw JSON outputs from our historic
 - `result/MACAR/`: Raw outputs for GPT-3.5, MACAR (GPT-3.5), GPT-4, and MACAR (GPT-4) on New-Benchmark (2 runs), plus GPT-4 and MACAR (GPT-4) on APIBENCH-Q.
 
 *Note*: Raw outputs for `RQ1` on `APIBENCH-Q` (`Prompt 2` at `T=1.0` and `T=1.5`) were lost, and raw outputs for `BIKER` on New-Benchmark and `MULAREC` on both benchmarks were not present in the local backup and are not included; the incomplete 6,548-query `MACAR(GPT-3.5)` APIBENCH-Q file and derived failure-sample subsets were also omitted.
-
-## Updates & Bug Fixes
-
-Following community reproduction feedback (Issues #1–#3), we fixed the following implementation bugs in the repository:
-
-1. **Standard `MAP@K` evaluation (`util/dataProcess.py`)**: Rewrote `Tool.evaluate_` to iterate predictions in ascending rank order with strictly monotonic effective ranks (`1..10`), independent per-cutoff hit counters (`K = 3, 5, 10`), and deduplicated normalized ground truth.
-2. **Strict same-class constructor matching (`util/dataProcess.py`)**: Replaced the `"init" in method` substring check and `.isupper()` check in `Tool.check_constructor` with strict same-class constructor normalization (`Tool.normalize_constructor`) across `Class.Class`, `Class.<init>`, and `Class.__init__`.
-3. **Pipeline & prompt fixes (`MACAR.py`, `util/apiRecommendAgent.py`, `requirements.txt`, `README.md`)**: Fixed `--agent1_answer_dir` list-to-string conversion in `MACAR.py`, two-pass fenced code extraction in `Agent2StructCoT.get_java_code`, `Agent3` format spacing, `Agent1` non-overlapping few-shot example, `pyyaml` dependency naming, and `README.md` command paths.
-
-Re-evaluating the archived raw outputs with the fixed evaluator confirms that `Success Rate` and `MRR` are essentially unchanged, `MAP@10` adjusts slightly under strict rank-ordered calculation, and the paper's core conclusions remain consistent.
