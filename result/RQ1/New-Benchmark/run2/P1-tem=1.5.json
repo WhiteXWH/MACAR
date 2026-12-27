@@ -1,0 +1,1626 @@
+{
+    "0": {
+        "query": "Error 401 with Websockets and Spring Boot Security",
+        "GroundTruth": [
+            "org.springframework.web.socket.sockjs.client.SockJsClient.SockJsClient(List<Transport> transports)",
+            "org.springframework.messaging.converter.StringMessageConverter.StringMessageConverter()"
+        ],
+        "answer": "1. javax.websocket.CloseReason.getCloseCode()\n2. org.springframework.security.web.util.matcher.RequestMatcher.matches()\n3. java.util.concurrent.CompletableFuture.thenApply()\n4. javax.persistence.criteria.CriteriaQuery.select()\n5. java.net.HttpURLConnection.getHeaderField()\n6. java.util.stream.Collectors.toMap()\n7. java.nio.file.Files.copy()\n8. java.util.regex.Pattern.matcher()\n9. javax.servlet.http.HttpServletRequest.getHeader()\n10. java.time.LocalDateTime.now()"
+    },
+    "1": {
+        "query": "Media3 ExoPlayer Update Notification Title during playback",
+        "GroundTruth": [
+            "javafx.scene.media.MediaPlayer.replaceMediaItem()"
+        ],
+        "answer": "1. setTitle(CharSequence title) - android.support.v4.media.session.MediaSessionCompat\n2. updateNotification(Notification notification) - com.google.android.exoplayer2.ui.PlayerNotificationManager\n3. onPlaybackStateChanged(PlaybackStateCompat state) - android.support.v4.media.session.MediaControllerCompat.Callback\n4. setBadgeIconType(int badgeIconType) - androidx.media.app.NotificationCompat.MediaStyle\n5. updateNotificationChannel(NotificationChannel notificationChannel) - com.google.android.exoplayer2.ui.PlayerNotificationManager\n6. setStyle(NotificationCompat.Style style) - androidx.media.app.NotificationCompat.Builder\n7. setVisibility(int visibility) - android.support.v4.media.app.NotificationCompat.MediaStyle\n8. onTimelineChanged(Timeline timeline, Object manifest, int reason) - com.google.android.exoplayer2.Player.EventListener\n9. setUseChronometer(boolean useChronometer) - android.support.v4.media.app.NotificationCompat.MediaStyle\n10. onPositionDiscontinuity(int reason) - com.google.android.exoplayer2.Player.EventListener"
+    },
+    "2": {
+        "query": "How do I handle multiple button in javafx",
+        "GroundTruth": [
+            "javafx.scene.control.Button.getScene",
+            "javafx.stage.Stage.setRoot",
+            "javafx.fxml.FXMLLoader.load",
+            "java.lang.ClassLoader.getResource"
+        ],
+        "answer": "1. javafx.scene.control.Button.setOnAction\n2. javafx.scene.control.ButtonBase.fire\n3. javafx.scene.control.ToggleButton.setSelected\n4. javafx.scene.control.CheckBox.setOnAction\n5. javafx.scene.control.RadioButton.setOnAction\n6. javafx.scene.control.ToggleGroup.getSelectedToggle\n7. javafx.scene.control.ToggleGroup.selectToggle\n8. javafx.scene.control.Tooltip.install\n9. javafx.scene.control.ContextMenu.getItems\n10. javafx.scene.control.ContextMenu.show"
+    },
+    "3": {
+        "query": "How can I add watermark with apache pdfbox",
+        "GroundTruth": [
+            "org.apache.pdfbox.pdmodel.PDPageContentStream.PDPageContentStream(PDDocument doc, PDAppearanceStream appearance)",
+            "org.apache.pdfbox.pdmodel.PDPageContentStream.PDPageContentStream(PDDocument document, PDPage sourcePage, boolean appendContent, boolean compress)"
+        ],
+        "answer": "1. org.apache.pdfbox.pdmodel.PDDocument.addSignature()\n2. org.apache.pdfbox.pdmodel.PDPageContentStream.beginText()\n3. org.apache.pdfbox.pdmodel.PDPageContentStream.setFont()\n4. org.apache.pdfbox.pdmodel.PDPageContentStream.setLeading()\n5. org.apache.pdfbox.pdmodel.PDPageContentStream.newLine()\n6. org.apache.pdfbox.pdmodel.PDPageContentStream.showText()\n7. org.apache.pdfbox.pdmodel.PDPageContentStream.endText()\n8. org.apache.pdfbox.pdmodel.PDPageContentStream.close()\n9. org.apache.pdfbox.pdmodel.PDPageContentStream.drawImage()\n10. org.apache.pdfbox.pdmodel.PDPageContentStream.closeAndStroke()"
+    },
+    "4": {
+        "query": "After migrating to Java 17, the date is displayed inaccurately",
+        "GroundTruth": [
+            "java.time.ZonedDateTime.toLocalDate",
+            "java.time.ZonedDateTime.getOffset",
+            "java.time.Instant.atZone",
+            "java.time.ZoneRulesProvider.getVersions"
+        ],
+        "answer": "1. java.util.Date.toInstant()\n2. java.time.Instant.atZone()\n3. java.time.ZoneId.systemDefault()\n4. java.time.ZoneOffset.ofTotalSeconds()\n5. java.time.format.DateTimeFormatter.ofPattern()\n6. java.time.temporal.ChronoUnit.between()\n7. java.time.Duration.between()\n8. java.time.LocalDate.parse()\n9. java.time.LocalDateTime.ofInstant()\n10. java.time.ZonedDateTime.now()"
+    },
+    "5": {
+        "query": "How to Modify Only First Nested RecyclerView (child) element at Position 0 of Parent RecyclerView?",
+        "GroundTruth": [
+            "android.widget.TextView.setTypeface"
+        ],
+        "answer": "To modify only the first nested RecyclerView (child) element at position 0 of the parent RecyclerView, you can use the following Java API methods:\n\n1. getParent() method in RecyclerView.ViewHolder class.\n   - android.support.v7.widget.RecyclerView.ViewHolder.getParent()\n\n2. getChildAt(int index) method in ViewGroup class.\n   - android.view.ViewGroup.getChildAt(int)\n\n3. getChildViewHolder(View child) method in RecyclerView class.\n   - android.support.v7.widget.RecyclerView.getChildViewHolder(android.view.View)\n\n4. getAdapter() method in RecyclerView class.\n   - android.support.v7.widget.RecyclerView.getAdapter()\n\n5. onBindViewHolder(RecyclerView.ViewHolder holder, int position) method in RecyclerView.Adapter class.\n   - android.support.v7.widget.RecyclerView.Adapter.onBindViewHolder(android.support.v7.widget.RecyclerView.ViewHolder, int)\n\n6. notifyItemChanged(int position) method in RecyclerView.Adapter class.\n   - android.support.v7.widget.RecyclerView.Adapter.notifyItemChanged(int)\n\n7. findViewHolderForAdapterPosition(int position) method in RecyclerView class.\n   - android.support.v7.widget.RecyclerView.findViewHolderForAdapterPosition(int)\n\n8. getLayoutManager() method in RecyclerView class.\n   - android.support.v7.widget.RecyclerView.getLayoutManager()\n\n9. setLayoutManager(RecyclerView.LayoutManager layout) method in RecyclerView class.\n   - android.support.v7.widget.RecyclerView.setLayoutManager(android.support.v7.widget.RecyclerView.LayoutManager)\n\n10. notifyItemRangeChanged(int positionStart, int itemCount) method in RecyclerView.Adapter class.\n    - android.support.v7.widget.RecyclerView.Adapter.notifyItemRangeChanged(int, int)"
+    },
+    "6": {
+        "query": "Split text into numbers or decimal numbers and strings in java",
+        "GroundTruth": [
+            "java.lang.String.split"
+        ],
+        "answer": "1. java.lang.String.split()\n2. java.util.regex.Pattern.split()\n3. java.util.StringTokenizer.nextToken()\n4. java.util.Scanner.next()\n5. org.apache.commons.lang3.StringUtils.split()\n6. org.apache.commons.lang3.StringUtils.splitByCharacterType()\n7. org.apache.commons.lang3.StringUtils.splitByWholeSeparator()\n8. org.springframework.util.StringUtils.tokenizeToStringArray()\n9. org.apache.commons.text.StringTokenizer.parse()\n10. org.apache.commons.csv.CSVParser.get()"
+    },
+    "7": {
+        "query": "xyz.froud.jvisa.JVisaException: in viRead(): Timeout expired before operation completed. (0xBFFF0015)",
+        "GroundTruth": [
+            "xyz.froud.jvisa.JVisaInstrument.setWriteTerminator",
+            "xyz.froud.jvisa.JVisaInstrument.setReadTerminationCharacter",
+            "xyz.froud.jvisa.JVisaInstrument.setReadTerminationCharacterEnabled"
+        ],
+        "answer": "Here are 10 Java API methods that you might find useful:\n\n1. java.util.ArrayList.clear()\n2. java.lang.StringBuilder.append()\n3. java.util.Collections.sort()\n4. java.util.HashMap.put()\n5. java.util.LinkedList.remove()\n6. java.io.FileInputStream.read()\n7. java.nio.file.Files.exists()\n8. java.util.regex.Pattern.matches()\n9. java.time.LocalDateTime.now()\n10. java.util.Random.nextInt()\n\nAs for the exception message you provided (xyz.froud.jvisa.JVisaException: in viRead(): Timeout expired before operation completed. (0xBFFF0015)), it seems to be related to the JVisa library for Java, not a built-in Java API method. You may need to refer to the JVisa documentation or consult the library's support for more information on how to handle this exception."
+    },
+    "8": {
+        "query": "Allign one string on the left and second one on the right side of textView",
+        "GroundTruth": [
+            "android.view.ViewTreeObserver.removeOnPreDrawListener",
+            "android.widget.TextView.getWidth",
+            "android.widget.TextView.getPaddingStart",
+            "android.widget.TextView.getCompoundPaddingEnd",
+            "android.widget.TextView.getPaint",
+            "android.graphics.Paint.measureText",
+            "android.graphics.drawable.Drawable.setBounds",
+            "android.text.SpannableString.setSpan",
+            "android.text.style.ImageSpan.ALIGN_BASELINE",
+            "android.widget.TextView.setText"
+        ],
+        "answer": "1. javax.swing.JLabel#setHorizontalAlignment(int)\n2. java.lang.String#format(String, Object...)\n3. java.lang.String#repeat(int)\n4. java.util.Formatter#format(String, Object...)\n5. java.lang.String#substring(int)\n6. java.lang.String#charAt(int)\n7. java.lang.String#join(CharSequence, CharSequence...)\n8. java.lang.String#replace(CharSequence, CharSequence)\n9. java.lang.String#equalsIgnoreCase(String)\n10. java.lang.String#toUpperCase(Locale)"
+    },
+    "9": {
+        "query": "Ordering descending in jOOQ when order by parameters are numbers/positions",
+        "GroundTruth": [
+            "com.datastax.oss.driver.api.querybuilder.QueryBuilder.inline()",
+            "com.datastax.oss.driver.api.querybuilder.select.Select.orderBy()"
+        ],
+        "answer": "1. org.jooq.SelectOrderByStep.orderBy(org.jooq.SortField...)\n2. org.jooq.SelectOrderByStep.orderBy(org.jooq.Field...)\n3. org.jooq.SelectOrderByStep.orderBy(org.jooq.OrderField...)\n4. org.jooq.SelectOrderByStep.orderBy(org.jooq.SortField[], org.jooq.SortField<?>...)\n5. org.jooq.SelectOrderByStep.orderBy(org.jooq.Field[], org.jooq.Field<?>...)\n6. org.jooq.SelectOrderByStep.orderBy(org.jooq.OrderField[], org.jooq.OrderField<?>...)\n7. org.jooq.Field.sortAsc()\n8. org.jooq.Field.sortDesc()\n9. org.jooq.OrderField.asc()\n10. org.jooq.OrderField.desc()"
+    },
+    "10": {
+        "query": "SpringBoot handle validation exceptions from API and JPA layer differently",
+        "GroundTruth": [
+            "org.springframework.http.ResponseEntity.ResponseEntity()",
+            "org.springframework.http.ResponseEntity.status",
+            "org.springframework.http.HttpStatus.BAD_REQUEST",
+            "org.springframework.http.ResponseEntity.body",
+            "javax.validation.ConstraintViolationException.getStackTrace",
+            "java.lang.StackTraceElement.getClassName",
+            "java.lang.String.toLowerCase",
+            "java.lang.String.contains"
+        ],
+        "answer": "1. SpringBoot: org.springframework.boot.SpringApplication.run(Class, String...)\n2. Handle Validation Exceptions from API: javax.validation.ConstraintViolationException.getMessage()\n3. Handle Validation Exceptions from API: org.springframework.web.bind.MethodArgumentNotValidException.getBindingResult()\n4. Handle Validation Exceptions from API: org.springframework.http.ResponseEntityExceptionHandler.handleMethodArgumentNotValid()\n5. Handle Validation Exceptions from API: org.springframework.web.bind.annotation.ExceptionHandler\n6. JPA Layer: javax.persistence.EntityManager.persist(Object)\n7. JPA Layer: javax.persistence.criteria.CriteriaQuery.select(Selection)\n8. JPA Layer: javax.persistence.TypedQuery.getResultList()\n9. JPA Layer: javax.persistence.EntityManager.find(Class, Object)\n10. JPA Layer: javax.persistence.Query.setParameter(String, Object)"
+    },
+    "11": {
+        "query": "How do I set style of my separator in javafx?",
+        "GroundTruth": [
+            "javafx.scene.control.Separator.setStyle()"
+        ],
+        "answer": "1. setStyle() - javafx.scene.Node.setStyle()\n2. setOrientation() - javafx.scene.control.Separator.setOrientation()\n3. setHalignment() - javafx.scene.layout.GridPane.setHalignment()\n4. setVgap() - javafx.scene.layout.GridPane.setVgap()\n5. setMinWidth() - javafx.scene.control.Separator.setMinWidth()\n6. setMaxWidth() - javafx.scene.control.Separator.setMaxWidth()\n7. setStroke() - javafx.scene.shape.SVGPath.setStroke()\n8. setWidth() - javafx.scene.shape.Line.setWidth()\n9. setPadding() - javafx.scene.layout.GridPane.setPadding()\n10. setAlignment() - javafx.scene.layout.GridPane.setAlignment()"
+    },
+    "12": {
+        "query": "Problem with Authorities(Authorization) when using OAuth 2.0 Resource Server JWT",
+        "GroundTruth": [
+            "org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter.setAuthorityPrefix()"
+        ],
+        "answer": "1. org.springframework.security.oauth2.jwt.JwtDecoder.decode(): This method decodes the JSON Web Token (JWT) into a Claims object.\n2. org.springframework.security.core.Authentication.getAuthorities(): This method returns the authorities granted to the authenticated principal.\n3. org.springframework.security.core.userdetails.UserDetailsService.loadUserByUsername(): This method loads a user's data given their username.\n4. org.springframework.security.core.userdetails.UserDetails.getAuthorities(): This method returns the authorities granted to the user.\n5. org.springframework.security.oauth2.client.registration.ClientRegistration.getScopes(): This method returns the scopes assigned to the OAuth 2.0 client registration.\n6. org.springframework.security.oauth2.client.registration.ClientRegistration.getClientId(): This method returns the client ID of the OAuth 2.0 client registration.\n7. org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken.getToken(): This method returns the JWT token used for authentication.\n8. org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken.getPrincipal(): This method returns the principal representing the authenticated user.\n9. org.springframework.security.oauth2.jwt.JwtClaimAccessor.getClaimAsString(): This method retrieves a claim from the JWT as a string value.\n10. org.springframework.security.oauth2.jwt.JwtClaimAccessor.getClaimAsList(): This method retrieves a claim from the JWT as a list value."
+    },
+    "13": {
+        "query": "getChildren().removeAll() does not remove nodes",
+        "GroundTruth": [
+            "java.util.List.clear()"
+        ],
+        "answer": "1. `java.util.List.addAll(Collection<? extends E>)`\n2. `java.util.Map.containsKey(Object key)`\n3. `java.util.HashMap.put(K key, V value)`\n4. `java.util.HashSet.contains(Object o)`\n5. `java.util.LinkedList.add(E element)`\n6. `java.util.ArrayList.remove(int index)`\n7. `java.util.TreeSet.first()`\n8. `java.util.concurrent.ConcurrentHashMap.keySet()`\n9. `java.lang.String.trim()`\n10. `java.util.Arrays.copyOf(T[] original, int newLength)`"
+    },
+    "14": {
+        "query": "Springboot Kafka autoconfiguration - SSL Bundle for SASL_PLAINTEXT with SCRAM-SHA-512",
+        "GroundTruth": [
+            "org.springframework.boot.autoconfigure.kafka.KafkaProperties.buildAdminProperties()"
+        ],
+        "answer": "1. org.apache.kafka.clients.consumer.ConsumerConfig#BOOTSTRAP_SERVERS_CONFIG\n2. org.apache.kafka.clients.consumer.ConsumerConfig#GROUP_ID_CONFIG\n3. org.apache.kafka.clients.consumer.ConsumerConfig#KEY_DESERIALIZER_CLASS_CONFIG\n4. org.apache.kafka.clients.consumer.ConsumerConfig#VALUE_DESERIALIZER_CLASS_CONFIG\n5. org.apache.kafka.clients.consumer.ConsumerConfig#SECURITY_PROTOCOL_CONFIG\n6. org.apache.kafka.common.security.scram.ScramCredential\n7. org.apache.kafka.common.security.scram.ScramMechanism\n8. org.apache.kafka.common.config.SslConfigs#SSL_TRUSTSTORE_LOCATION_CONFIG\n9. org.apache.kafka.common.config.SslConfigs#SSL_TRUSTSTORE_PASSWORD_CONFIG\n10. org.springframework.kafka.core.DefaultKafkaProducerFactory#setConfiguration"
+    },
+    "15": {
+        "query": "sonarLint: Invoke method(s) only conditionally",
+        "GroundTruth": [
+            "org.slf4j.Logger.isErrorEnabled()"
+        ],
+        "answer": "1. java.util.Optional.ifPresent()\n2. java.util.Objects.isNull()\n3. java.util.Objects.requireNonNull()\n4. java.lang.String.isEmpty()\n5. java.util.stream.Stream.filter()\n6. java.util.stream.Stream.collect()\n7. java.util.Collections.sort()\n8. java.util.Map.containsKey()\n9. java.util.concurrent.ExecutorService.submit()\n10. java.nio.file.Files.write()"
+    },
+    "16": {
+        "query": "How can I interpret this error? Required type: Supplier<R, Provided: Collector<Object, capture of ?, java.util.List<java.lang.Object>>",
+        "GroundTruth": [
+            "java.util.stream.IntStream.range()",
+            "java.util.stream.IntStream.boxed()",
+            "java.util.stream.BaseStream.collect()",
+            "java.util.stream.Collectors.toList()"
+        ],
+        "answer": "1. java.util.stream.Collectors.toList()\n2. java.util.stream.Collectors.toSet()\n3. java.util.stream.Collectors.toMap()\n4. java.util.stream.Collectors.joining()\n5. java.util.stream.Collectors.groupingBy()\n6. java.util.stream.Collectors.summarizingInt()\n7. java.util.stream.Collectors.maxBy()\n8. java.util.stream.Collectors.minBy()\n9. java.util.stream.Collectors.counting()\n10. java.util.stream.Collectors.partitioningBy()\n\nThe error message indicates that the expected type is \"Supplier<R>\" while the provided type is \"Collector<Object, capture of ?, java.util.List<java.lang.Object>>\". This means that the method expects a supplier that returns a result of type R, but the actual provided value is a collector for objects with a capture type and a list of objects."
+    },
+    "17": {
+        "query": "itext8 signing return pdf with error ber validation",
+        "GroundTruth": [
+            "com.itextpdf.pdfa.PdfADocument.PdfADocument()"
+        ],
+        "answer": "1. org.bouncycastle.asn1.ASN1InputStream.readObject()\n2. org.bouncycastle.asn1.ASN1Primitive.getEncoded()\n3. org.bouncycastle.asn1.DEROctetString.getInstance()\n4. org.bouncycastle.asn1.ASN1OctetString.getOctets()\n5. org.bouncycastle.asn1.pkcs.PKCS10CertificationRequest.toASN1Structure()\n6. org.bouncycastle.cms.CMSException.getMessage()\n7. org.bouncycastle.cms.CMSSignedDataParser.getSignerInfos()\n8. org.bouncycastle.cms.CMSProcessableByteArray.getContent()\n9. org.bouncycastle.operator.bc.BcRSAContentVerifierProviderBuilder.build()\n10. org.bouncycastle.cms.CMSSignedData.verify()"
+    },
+    "18": {
+        "query": "java.lang.IllegalArgumentException: Parameter value [2023-12-25T17:19:54.622Z] did not match expected type [java.time.ZonedDateTime (n/a)]",
+        "GroundTruth": [
+            "java.time.OffsetDateTime"
+        ],
+        "answer": "1. `java.time.ZonedDateTime.parse(CharSequence text)`\n2. `java.time.ZonedDateTime.of(int year, int month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond, ZoneId zone)`\n3. `java.time.ZonedDateTime.now()`\n4. `java.time.ZonedDateTime.toLocalDate()`\n5. `java.time.ZonedDateTime.toLocalTime()`\n6. `java.time.ZonedDateTime.toOffsetDateTime()`\n7. `java.time.ZonedDateTime.toInstant()`\n8. `java.time.ZonedDateTime.plusDays(long days)`\n9. `java.time.ZonedDateTime.minusHours(long hours)`\n10. `java.time.ZonedDateTime.compareTo(ZonedDateTime other)`"
+    },
+    "19": {
+        "query": "How do I hide the secondary colors at the bottom of the ColorPicker pop-up",
+        "GroundTruth": [
+            "javafx.scene.Node.lookup",
+            "javafx.scene.Parent.getChildrenUnmodifiable",
+            "java.util.Collection.forEach",
+            "javafx.scene.Node.isVisible",
+            "javafx.scene.Node.setVisible",
+            "javafx.scene.Node.isManaged",
+            "javafx.scene.Node.setManaged",
+            "javafx.scene.Node.getStyleClass",
+            "java.util.List.stream",
+            "java.util.stream.Stream.anyMatch",
+            "javafx.scene.layout.Region"
+        ],
+        "answer": "1. javafx.scene.control.ColorPicker::setStyle\n2. javafx.scene.control.ColorPicker::setCustomColors\n3. javafx.scene.control.ColorPicker::setShowLabel\n4. javafx.scene.control.ColorPicker::setPrefHeight\n5. javafx.scene.control.ColorPicker::setOpacity\n6. javafx.scene.control.ColorPicker::setPickOnBounds\n7. javafx.scene.control.ColorPicker::setStyleClass\n8. javafx.scene.control.ColorPicker::setAccessibleText\n9. javafx.scene.control.ColorPicker::setDisable\n10. javafx.scene.control.ColorPicker::setVisible"
+    },
+    "20": {
+        "query": "What Java function can I use on macOS to play a proper alert sound upon the proper device, at the proper volume?",
+        "GroundTruth": [
+            "java.awt.Toolkit.getDefaultToolkit()"
+        ],
+        "answer": "You can use the following Java API methods to play a proper alert sound on macOS:\n\n1. `javax.sound.sampled.AudioSystem.getClip()`\n2. `javax.sound.sampled.Clip.open(AudioFormat, byte[], int, int)`\n3. `javax.sound.sampled.Clip.start()`\n4. `javax.sound.sampled.Clip.drain()`\n5. `javax.sound.sampled.Clip.close()`\n6. `java.applet.AudioClip.play()`\n7. `java.applet.AudioClip.loop()`\n8. `java.applet.AudioClip.stop()`\n9. `javax.sound.sampled.Mixer.Info[] javax.sound.sampled.AudioSystem.getMixerInfo()`\n10. `javax.sound.sampled.Mixer javax.sound.sampled.AudioSystem.getMixer(Mixer.Info)`"
+    },
+    "21": {
+        "query": "Concatenated flux where second flux is created on-the-fly with last value of first flux?",
+        "GroundTruth": [
+            "reactor.core.publisher.Flux.cache",
+            "reactor.core.publisher.Mono.defer",
+            "reactor.core.publisher.Flux.last",
+            "reactor.core.publisher.Flux.next",
+            "reactor.core.publisher.Flux.concatWith",
+            "reactor.core.publisher.Mono.flatMapMany",
+            "reactor.test.StepVerifier.create",
+            "reactor.test.StepVerifier.expectNext",
+            "reactor.test.StepVerifier.verifyComplete"
+        ],
+        "answer": "1. `Flux.concat`\n   - Path: reactor.core.publisher.Flux.concat\n\n2. `Flux.create`\n   - Path: reactor.core.publisher.Flux.create\n\n3. `Flux.from`\n   - Path: reactor.core.publisher.Flux.from\n\n4. `Flux.concatWith`\n   - Path: reactor.core.publisher.Flux.concatWith\n\n5. `Flux.last`\n   - Path: reactor.core.publisher.Flux.last\n\n6. `Flux.mergeWith`\n   - Path: reactor.core.publisher.Flux.mergeWith\n\n7. `Flux.switchMap`\n   - Path: reactor.core.publisher.Flux.switchMap\n\n8. `Flux.switchOnNext`\n   - Path: reactor.core.publisher.Flux.switchOnNext\n\n9. `Flux.takeLast`\n   - Path: reactor.core.publisher.Flux.takeLast\n\n10. `Flux.zipWith`\n    - Path: reactor.core.publisher.Flux.zipWith"
+    },
+    "22": {
+        "query": "Zooming moves the camera on the y-axis instead of z-axis",
+        "GroundTruth": [
+            "javafx.scene.PerspectiveCamera.getFieldOfView()",
+            "javafx.scene.PerspectiveCamera.setFieldOfView()",
+            "javafx.scene.input.ScrollEvent.getDeltaY()"
+        ],
+        "answer": "1. java.awt.Graphics2D.translate(double, double) - Translates the origin of the graphics context to the specified point.\n2. java.awt.Graphics2D.scale(double, double) - Applies a scaling transformation to the graphics context.\n3. java.awt.Graphics2D.rotate(double) - Applies a rotation transformation to the graphics context.\n4. java.awt.Graphics2D.shear(double, double) - Applies a shearing transformation to the graphics context.\n5. javax.swing.JComponent.setBounds(int, int, int, int) - Sets the bounds of this component.\n6. javax.swing.JViewport.setViewPosition(Point) - Sets the view position of the viewport.\n7. java.util.Arrays.copyOfRange(Object[], int, int) - Copies the specified range of the array into a new array.\n8. java.util.Collections.binarySearch(List<? extends T>, T) - Searches the specified list for the specified object using the binary search algorithm.\n9. java.util.List.subList(int, int) - Returns a view of the portion of this list between the specified fromIndex, inclusive, and toIndex, exclusive.\n10. java.util.String.join(CharSequence, CharSequence...) - Returns a new String composed of the elements joined together with the specified delimiter."
+    },
+    "23": {
+        "query": "Is there a faster way to remove duplicates among N containers?",
+        "GroundTruth": [
+            "java.util.Map.entrySet",
+            "java.util.Set.removeIf",
+            "java.util.Map.Entry.getValue"
+        ],
+        "answer": "Sure, here are 10 Java API methods that can be helpful:\n\n1. java.util.Collections.addAll\n2. java.util.List.removeAll\n3. java.util.Set.addAll\n4. java.util.Set.retainAll\n5. java.util.Set.removeAll\n6. java.util.stream.Collectors.toList\n7. java.util.stream.Stream.distinct\n8. java.util.stream.Stream.concat\n9. java.util.stream.Stream.of\n10. java.util.Arrays.asList\n\nAs for removing duplicates among N containers, using a Set to store unique elements is often the most efficient way to remove duplicates from multiple containers. You can iterate over the elements of each container and add them to a Set. The Set automatically removes duplicates, leaving you with a collection of unique elements."
+    },
+    "24": {
+        "query": "Java Project Panama result from reading from MemorySegment differs from ByteBuffer",
+        "GroundTruth": [
+            "java.nio.ByteBuffer.asDoubleBuffer()"
+        ],
+        "answer": "1. java.nio.Buffer.position() - Returns the current position in the buffer.\n2. java.nio.Buffer.limit() - Returns the limit of the buffer.\n3. java.nio.Buffer.capacity() - Returns the capacity of the buffer.\n4. java.nio.Buffer.remaining() - Returns the number of elements remaining in the buffer.\n5. java.nio.Buffer.flip() - Flips this buffer, making it ready to be read.\n6. java.nio.Buffer.clear() - Clears this buffer, making it ready to be written.\n7. java.nio.Buffer.rewind() - Rewinds this buffer, making it ready for re-reading.\n8. java.nio.Buffer.mark() - Sets the mark position in this buffer.\n9. java.nio.Buffer.reset() - Resets this buffer's position to the previously marked position.\n10. java.nio.Buffer.hasRemaining() - Tells whether there are any elements remaining in the buffer."
+    },
+    "25": {
+        "query": "How to set backpress Android back button not working in fragment",
+        "GroundTruth": [
+            "androidx.activity.OnBackPressedDispatcher.addCallback()"
+        ],
+        "answer": "1. `Activity.onBackPressed()`\n    - android.app.Activity\n\n2. `Fragment.onBackPressed()`\n    - androidx.fragment.app.Fragment\n\n3. `FragmentActivity.onBackPressed()`\n    - androidx.fragment.app.FragmentActivity\n\n4. `DialogFragment.onBackPressed()`\n    - androidx.fragment.app.DialogFragment\n\n5. `BottomSheetDialogFragment.onBackPressed()`\n    - com.google.android.material.bottomsheet.BottomSheetDialogFragment\n\n6. `FragmentContainerView.onBackPressed()`\n    - androidx.fragment.app.FragmentContainerView\n\n7. `FragmentHostCallback.onBackPressed()`\n    - androidx.fragment.app.FragmentHostCallback\n\n8. `FragmentTransition.onBackPressed()`\n    - androidx.transition.FragmentTransition\n\n9. `BackStackRecord.onBackPressed()`\n    - androidx.fragment.app.BackStackRecord\n\n10. `FragmentManager.OnBackStackChangedListener.onBackPressed()`\n    - androidx.fragment.app.FragmentManager"
+    },
+    "26": {
+        "query": "Warning \"Value is never used as Publisher\" in Mockito code. Can one suppress it?",
+        "GroundTruth": [
+            "org.mockito.Mockito.when()",
+            "org.mockito.stubbing.OngoingStubbing.thenReturn()"
+        ],
+        "answer": "1. java.lang.String.toCharArray()\n2. java.util.Collections.sort(List<T>)\n3. java.util.stream.Collectors.toList()\n4. java.time.LocalDateTime.parse(CharSequence)\n5. java.util.regex.Pattern.matcher(CharSequence)\n6. java.nio.file.Files.readAllBytes(Path)\n7. java.util.concurrent.ExecutorService.submit(Callable<T>)\n8. java.util.stream.Stream.concat(Stream<T>, Stream<T>)\n9. java.util.Objects.requireNonNull(T)\n10. java.util.Random.nextInt(int)"
+    },
+    "27": {
+        "query": "Customizing JPopupMenu in JFileChooser: Accessing Internal Components",
+        "GroundTruth": [
+            "javax.swing.JComponent.getComponentPopupMenu()"
+        ],
+        "answer": "1. `javax.swing.JFileChooser.getUI()`\n2. `javax.swing.plaf.basic.BasicFileChooserUI.getPopupMenu()`\n3. `javax.swing.JPopupMenu.getComponent(int)`\n4. `javax.swing.JPopupMenu.getComponentCount()`\n5. `javax.swing.JPopupMenu.insert(Component, int)`\n6. `javax.swing.JPopupMenu.addSeparator()`\n7. `javax.swing.JMenuItem(String, Icon)`\n8. `javax.swing.JPopupMenu.add(JMenuItem)`\n9. `javax.swing.JMenuItem.setAction(Action)`\n10. `javax.swing.JMenuItem.setAccelerator(KeyStroke)`"
+    },
+    "28": {
+        "query": "Error parsing time with two decimal digits in Java 17, but succeeds in Java 8",
+        "GroundTruth": [
+            "java.time.format.DateTimeFormatterBuilder.appendFraction()"
+        ],
+        "answer": "1. java.time.format.DateTimeFormatterBuilder#appendPattern(String)\n2. java.time.LocalDateTime#parse(CharSequence, DateTimeFormatter)\n3. java.util.Locale#setDefault(Locale)\n4. java.util.concurrent.TimeUnit#toMillis(long)\n5. java.lang.String#format(String, Object...)\n6. java.util.regex.Pattern#compile(String)\n7. java.util.regex.Matcher#matches()\n8. java.lang.Character#isDigit(char)\n9. java.util.Optional#orElseThrow(Supplier)\n10. java.util.Objects#requireNonNull(Object, String)"
+    },
+    "29": {
+        "query": "OpenGL ES 3.0 - Textures black",
+        "GroundTruth": [
+            "android.opengl.GLUtils.texImage2D (int target, int level, Bitmap bitmap, int border)"
+        ],
+        "answer": "1. glGenTextures() - javax.microedition.khronos.opengles.GL10\n2. glBindTexture() - javax.microedition.khronos.opengles.GL10\n3. glTexImage2D() - javax.microedition.khronos.opengles.GL10\n4. glTexParameterf() - javax.microedition.khronos.opengles.GL10\n5. glTexParameterx() - javax.microedition.khronos.opengles.GL10\n6. glDeleteTextures() - javax.microedition.khronos.opengles.GL10\n7. glTexParameteri() - javax.microedition.khronos.opengles.GL10\n8. glGenerateMipmap() - javax.microedition.khronos.opengles.GL10\n9. glTexSubImage2D() - javax.microedition.khronos.opengles.GL10\n10. glCompressedTexImage2D() - javax.microedition.khronos.opengles.GL10"
+    },
+    "30": {
+        "query": "converting startDatetime to localtime using UTC timezone",
+        "GroundTruth": [
+            "java.time.ZonedDateTime.withZoneSameInstant()",
+            "java.time.ZonedDateTime.withZoneSameLocal()"
+        ],
+        "answer": "1. `ZonedDateTime.ofInstant(Instant instant, ZoneId zone)` from `java.time.ZonedDateTime`\n2. `ZoneId.of(\"UTC\")` from `java.time.ZoneId`\n3. `Instant.from(ZonedDateTime zonedDateTime)` from `java.time.Instant`\n4. `LocalDateTime localDateTime = zonedDateTime.toLocalDateTime()` from `java.time.ZonedDateTime`\n5. `OffsetDateTime offsetDateTime = instant.atOffset(ZoneOffset.UTC)` from `java.time.Instant`\n6. `ZonedDateTime zonedDateTime = offsetDateTime.toZonedDateTime()` from `java.time.OffsetDateTime`\n7. `ZoneOffset.UTC` from `java.time.ZoneOffset`\n8. `LocalDateTime localDateTime = offsetDateTime.toLocalDateTime()` from `java.time.OffsetDateTime`\n9. `LocalDateTime localDateTime = zonedDateTime.withZoneSameInstant(ZoneId.of(\"UTC\")).toLocalDateTime()` from `java.time.ZonedDateTime`\n10. `OffsetDateTime offsetDateTime = ZonedDateTime.now(ZoneId.of(\"UTC\")).toOffsetDateTime()` from `java.time.ZonedDateTime`"
+    },
+    "31": {
+        "query": "I got the error \"java.text.ParseException: Unparseable date: \"1/10/24 7:00 PM\"\" when trying to parse",
+        "GroundTruth": [
+            "java.time.format.DateTimeFormatter.ofPattern()",
+            "java.time.LocalDateTime.parse()"
+        ],
+        "answer": "1. java.util.Date#parse(String)\n2. java.text.SimpleDateFormat#parse(String)\n3. java.time.format.DateTimeFormatter#parse(CharSequence)\n4. java.time.LocalDate#parse(CharSequence)\n5. java.time.LocalDateTime#parse(CharSequence)\n6. java.time.ZonedDateTime#parse(CharSequence)\n7. java.sql.Timestamp#valueOf(String)\n8. javax.xml.bind.DatatypeConverter#parseDateTime(String)\n9. org.apache.commons.lang3.time.DateUtils#parseDate(String, String...)\n10. org.joda.time.format.DateTimeFormat#parseDateTime(String)"
+    },
+    "32": {
+        "query": "Testing when an object is being cast with Mockito leads to ClassCastException",
+        "GroundTruth": [
+            "org.mockito.Mockito.mock()"
+        ],
+        "answer": "1. java.util.List.contains()\n2. java.util.Map.putIfAbsent()\n3. java.util.Collections.sort()\n4. java.io.File.exists()\n5. java.lang.String.substring()\n6. java.time.LocalDate.isAfter()\n7. java.util.concurrent.ExecutorService.submit()\n8. java.nio.file.Files.readAllBytes()\n9. java.util.stream.Collectors.toMap()\n10. java.util.regex.Pattern.matches()"
+    },
+    "33": {
+        "query": "Convert Response to key with values",
+        "GroundTruth": [
+            "java.util.Map.put()"
+        ],
+        "answer": "1. java.util.stream.Collectors.toMap()\n2. org.apache.commons.collections4.MapUtils.invertMap()\n3. java.util.Map.entrySet()\n4. java.util.HashMap.putAll()\n5. org.apache.commons.collections4.BidiMap.getKey()\n6. java.util.Collections.singletonMap()\n7. java.util.Map.keySet()\n8. java.util.Map.get()\n9. org.apache.commons.collections4.MapUtils.getObject()\n10. java.util.HashMap.entrySet()"
+    },
+    "34": {
+        "query": "BeanMatchers Could not generate two distinct values after 128 attempts of type java.time.Instant",
+        "GroundTruth": [
+            "com.google.code.bean-matchers.registerValueGenerator()",
+            "java.util.Arrays.asList()",
+            "java.time.Instant.now()",
+            "java.time.Instant.minusSeconds()",
+            "java.util.Random.nextInt()",
+            "java.util.List.get()"
+        ],
+        "answer": "1. java.util.Arrays.copyOf(T[], int): Creates a new array with the specified length, copying the elements from the original array.\n2. java.lang.String.substring(int): Returns a new string that is a substring of the original string, starting at the specified index.\n3. java.util.List.addAll(Collection): Appends all of the elements in the specified collection to the end of the list.\n4. java.util.Map.containsKey(Object): Returns true if the map contains a mapping for the specified key.\n5. java.io.File.exists(): Returns true if the file or directory exists.\n6. java.nio.file.Files.readAllBytes(Path): Reads all the bytes from a file and returns them as a byte array.\n7. java.util.regex.Pattern.matches(String, CharSequence): Determines if the given regular expression matches the entire input string.\n8. java.net.URL.openConnection(): Opens a connection to the resource referenced by the URL.\n9. java.util.Calendar.add(int, int): Adds or subtracts the specified amount of time to the given calendar field.\n10. java.lang.Math.round(double): Returns the closest long to the argument, with ties rounding to the nearest even number."
+    },
+    "35": {
+        "query": "Conversion of java.util.Date to OffsetDateTime",
+        "GroundTruth": [
+            "java.time.OffsetDateTime.now",
+            "java.time.OffsetDateTime.truncatedTo"
+        ],
+        "answer": "1. java.util.Date.toInstant()\n2. java.time.Instant.atOffset()\n3. java.time.OffsetDateTime.ofInstant()\n4. java.time.OffsetDateTime.from()\n5. java.time.OffsetDateTime.now()\n6. java.time.OffsetDateTime.parse()\n7. java.time.OffsetDateTime.withOffsetSameInstant()\n8. java.time.OffsetDateTime.withOffsetSameLocal()\n9. java.time.OffsetDateTime.toLocalDateTime()\n10. java.time.OffsetDateTime.toZonedDateTime()"
+    },
+    "36": {
+        "query": "How to write a regex referencing the capture group in the replacement with a lookahead?",
+        "GroundTruth": [
+            "java.util.regex.Matcher.replaceFirst()"
+        ],
+        "answer": "1. java.util.regex.Matcher.appendReplacement\n2. java.util.regex.Pattern.matcher\n3. java.util.regex.Pattern.compile\n4. java.util.regex.Matcher.find\n5. java.util.regex.Matcher.group\n6. java.util.regex.Pattern.split\n7. java.util.regex.Matcher.replaceAll\n8. java.util.regex.Pattern.quote\n9. java.util.regex.Pattern.matches\n10. java.util.regex.Matcher.lookingAt\n\nTo reference a capture group in the replacement with a lookahead in Java regex, you can use the syntax $n inside the replacement string, where n is the index of the capture group you want to reference."
+    },
+    "37": {
+        "query": "Regex to match key with optional quotes and optional separator",
+        "GroundTruth": [
+            "java.util.regex.Pattern.compile()",
+            "java.util.regex.Pattern.matcher()"
+        ],
+        "answer": "1. java.util.regex.Pattern#compile(String)\n2. java.util.regex.Matcher#find()\n3. java.util.regex.Matcher#group(int)\n4. java.util.regex.Matcher#matches()\n5. java.util.regex.Matcher#replaceAll(String)\n6. java.util.regex.Pattern#quote(String)\n7. java.util.regex.Pattern#split(CharSequence)\n8. java.util.regex.Matcher#start()\n9. java.util.regex.Matcher#end()\n10. java.util.regex.Pattern#matcher(CharSequence)"
+    },
+    "38": {
+        "query": "Spring boot 3.2.2 upgrade related Warnings - Batch application",
+        "GroundTruth": [
+            "org.springframework.beans.factory.support.BeanDefinitionRegistry.removeBeanDefinition()"
+        ],
+        "answer": "1. org.springframework.batch.core.step.tasklet.Tasklet\n2. org.springframework.batch.core.Job\n3. org.springframework.batch.core.configuration.JobRegistry\n4. org.springframework.batch.core.step.builder.SimpleStepBuilder\n5. org.springframework.batch.item.ItemReader\n6. org.springframework.batch.item.ItemProcessor\n7. org.springframework.batch.item.ItemWriter\n8. org.springframework.batch.repeat.RepeatStatus\n9. org.springframework.batch.repeat.policy.SimpleCompletionPolicy\n10. org.springframework.batch.core.ExitStatus"
+    },
+    "39": {
+        "query": "Expected condition failed: waiting for visibility of element located by By.xpath:",
+        "GroundTruth": [
+            "org.openqa.selenium.WebElement.click()"
+        ],
+        "answer": "1. org.openqa.selenium.support.ui.WebDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(String locator)))\n2. org.openqa.selenium.WebElement.click()\n3. org.openqa.selenium.WebDriver.get(String url)\n4. org.openqa.selenium.WebElement.sendKeys(CharSequence... keysToSend)\n5. org.openqa.selenium.WebElement.getText()\n6. java.util.List<WebElement> org.openqa.selenium.WebDriver.findElements(By by)\n7. org.openqa.selenium.By.xpath(String xpathExpression)\n8. org.openqa.selenium.WebDriver.quit()\n9. org.openqa.selenium.WebDriver.switchTo().alert()\n10. org.openqa.selenium.WebDriver.manage().window().maximize()"
+    },
+    "40": {
+        "query": "Java stream a list and create a single object",
+        "GroundTruth": [
+            "java.util.Collections.frequency()"
+        ],
+        "answer": "Here are 10 Java API methods that can be used to stream a list and create a single object:\n\n1. `java.util.stream.Stream.filter(Predicate)`\n2. `java.util.stream.Stream.map(Function)`\n3. `java.util.stream.Stream.reduce(BinaryOperator)`\n4. `java.util.stream.Stream.collect(Collector)`\n5. `java.util.stream.Stream.flatMap(Function)`\n6. `java.util.stream.Stream.distinct()`\n7. `java.util.stream.Stream.sorted(Comparator)`\n8. `java.util.stream.Stream.limit(long)`\n9. `java.util.stream.Stream.skip(long)`\n10. `java.util.stream.Stream.forEach(Consumer)`"
+    },
+    "41": {
+        "query": "Listener method using Spring and ActiveMQ throws \"Property name cannot be null\" exceptions repeatedly",
+        "GroundTruth": [
+            "org.springframework.jms.support.converter.MappingJackson2MessageConverter.setTypeIdPropertyName()"
+        ],
+        "answer": "Here are 10 Java API methods that might be useful for solving your issue:\n\n1. `org.springframework.jms.listener.AbstractMessageListenerContainer.setMessageListener()`\n2. `javax.jms.MessageListener.onMessage()`\n3. `org.apache.activemq.command.ActiveMQTextMessage.getText()`\n4. `org.apache.activemq.command.ActiveMQTextMessage.getPropertyNames()`\n5. `org.apache.activemq.command.ActiveMQTextMessage.getStringProperty(String name)`\n6. `org.apache.activemq.command.ActiveMQTextMessage.getProperty(String name)`\n7. `org.apache.activemq.command.ActiveMQTextMessage.setObjectProperty(String name, Object value)`\n8. `org.apache.activemq.command.ActiveMQTextMessage.setJMSType(String type)`\n9. `org.apache.activemq.command.ActiveMQTextMessage.getJMSType()`\n10. `org.apache.activemq.command.ActiveMQTextMessage.clearProperties()`\n\nThese methods are related to Spring's JMS integration and ActiveMQ messaging system. You may want to examine and use them to handle your \"Property name cannot be null\" exceptions."
+    },
+    "42": {
+        "query": "Fluent way (builder style) of creating a Mockito mock with method stubs",
+        "GroundTruth": [
+            "org.mockito.stubbing.OngoingStubbing.thenReturn()",
+            "org.mockito.Mockito.when()"
+        ],
+        "answer": "1. org.mockito.Mockito.mock(Class<T>) - Creates a mock object of the specified class.\n\n2. org.mockito.Mockito.when(T methodCall) - Sets up a stubbed behavior for the specified method call.\n\n3. org.mockito.Mockito.doReturn(T value) - Defines the return value for the stubbed method.\n\n4. org.mockito.Mockito.verify(T mock) - Verifies that the specified method was called on the mock object.\n\n5. org.mockito.Mockito.times(int wantedNumberOfInvocations) - Specifies the number of times the method should have been called.\n\n6. org.mockito.Mockito.any() - Matches any argument type when setting up method stubs.\n\n7. org.mockito.Mockito.spy(T object) - Creates a spy object for the specified object, allowing partial mocking.\n\n8. org.mockito.Mockito.verifyNoMoreInteractions(T mock) - Verifies that no more interactions occurred on the mock object.\n\n9. org.mockito.Mockito.reset(T mock) - Resets the mock object, removing all stubbed behavior and interactions.\n\n10. org.mockito.Mockito.doThrow(Throwable throwable) - Defines an exception to be thrown when the method is called."
+    },
+    "43": {
+        "query": "Java Type Erasure during GSON",
+        "GroundTruth": [
+            "com.google.gson.reflect.TypeToken<T>.getParameterized()",
+            "com.google.gson.Gson.fromJson()"
+        ],
+        "answer": "1. `java.util.Collections.singletonList`\n2. `java.util.ArrayList.forEach`\n3. `java.lang.StringBuilder.insert`\n4. `java.util.regex.Pattern.matcher`\n5. `java.time.LocalDateTime.now`\n6. `java.nio.file.Files.exists`\n7. `java.util.Map.computeIfAbsent`\n8. `java.util.concurrent.ExecutorService.submit`\n9. `java.lang.Math.max`\n10. `java.util.stream.Collectors.toList`"
+    },
+    "44": {
+        "query": "Swallowed PSQLException with \"the statement that has been close\"",
+        "GroundTruth": [
+            "java.sql.Statement.isClosed()"
+        ],
+        "answer": "1. java.sql.Connection.prepareStatement()\n2. java.sql.PreparedStatement.execute()\n3. java.sql.ResultSet.next()\n4. java.sql.ResultSet.getString()\n5. java.sql.ResultSet.getInt()\n6. java.util.HashMap.containsKey()\n7. java.util.ArrayList.add()\n8. java.util.Collections.sort()\n9. java.util.stream.Collectors.toList()\n10. java.nio.file.Files.readAllLines()"
+    },
+    "45": {
+        "query": "Can an enum constant be specified in both upper and lower case in a Spring endpoint?",
+        "GroundTruth": [
+            "org.springframework.format.FormatterRegistry.addConverter()",
+            "java.lang.String.toUpperCase()",
+            "java.lang.Enum.valueOf()"
+        ],
+        "answer": "1. java.lang.Enum.valueOf(String)\n2. java.lang.String.toUpperCase()\n3. org.springframework.web.bind.annotation.RequestMapping.method()\n4. org.springframework.web.bind.annotation.RequestMethod.GET\n5. org.springframework.web.bind.annotation.RequestMethod.POST\n6. org.springframework.web.bind.annotation.RequestMethod.PUT\n7. org.springframework.web.bind.annotation.RequestMethod.DELETE\n8. org.springframework.web.bind.annotation.RequestMethod.PATCH\n9. org.springframework.web.bind.annotation.RequestMethod.HEAD\n10. org.springframework.web.bind.annotation.RequestMethod.OPTIONS"
+    },
+    "46": {
+        "query": "How to reply to a gateway from an error channel so it does not hang",
+        "GroundTruth": [
+            "org.springframework.integration.dsl.HeaderEnricherSpec.replyChannelExpression()"
+        ],
+        "answer": "1. org.springframework.integration.gateway.MessagingGatewaySupport.sendAndReceiveMessage(...)\n2. org.springframework.integration.gateway.RequestReplyExchanger.exchange(...)\n3. org.springframework.integration.handler.AbstractReplyProducingMessageHandler.sendReplyMessage(...)\n4. org.springframework.messaging.MessageChannel.send(...)\n5. org.springframework.integration.core.MessagingTemplate.send(...)\n6. org.springframework.integration.errorhandler.ErrorHandler.handleErrorMessage(...)\n7. org.springframework.integration.support.ErrorMessagePublisher.publish(...)\n8. org.springframework.integration.channel.NullChannel.send(...)\n9. org.springframework.messaging.support.GenericMessage.<init>(...)\n10. org.springframework.integration.handler.LoggingHandler.handleError(...)\n"
+    },
+    "47": {
+        "query": "How can I get the maximum value for Instant#ofEpochSecond(?)",
+        "GroundTruth": [
+            "java.time.Instant.MIN.getEpochSecond()",
+            "java.time.Instant.MAX.getEpochSecond()",
+            "java.time.Instant.getEpochSecond()"
+        ],
+        "answer": "1. java.time.Instant#ofEpochSecond(long epochSecond)\n2. java.time.Instant#isAfter(Instant otherInstant)\n3. java.time.LocalDate#now()\n4. java.time.LocalDate#plusDays(long daysToAdd)\n5. java.time.LocalTime#now()\n6. java.time.LocalDateTime#now()\n7. java.util.UUID#randomUUID()\n8. java.util.Arrays#sort(T[] array)\n9. java.util.Collections#sort(List<T> list)\n10. java.util.stream.Stream#filter(Predicate<? super T> predicate)"
+    },
+    "48": {
+        "query": "How to efficiently return values of a map using only part of the key/ID (composite)?",
+        "GroundTruth": [
+            "java.util.HashMap.get()",
+            "java.util.HashMap.put()",
+            "java.util.HashMap.computeIfAbsent()"
+        ],
+        "answer": "1. java.util.Map#get(Object)\n2. java.util.Map#entrySet()\n3. java.util.Map#keySet()\n4. java.util.Map#values()\n5. java.util.Map#containsKey(Object)\n6. java.util.Map#containsValue(Object)\n7. java.util.Map#put(Object, Object)\n8. java.util.Map#putAll(Map)\n9. java.util.Map#remove(Object)\n10. java.util.Map#clear()"
+    },
+    "49": {
+        "query": "@Rollback @Transactional is not working in acceptance test",
+        "GroundTruth": [
+            "org.springframework.data.jpa.repository.JpaRepository.deleteAll()"
+        ],
+        "answer": "1. org.springframework.test.annotation.Rollback\n2. org.springframework.transaction.annotation.Transactional\n3. javax.persistence.EntityManager.persist\n4. org.junit.jupiter.api.Test\n5. org.springframework.beans.factory.annotation.Autowired\n6. org.mockito.Mockito.when\n7. org.springframework.http.ResponseEntity.getBody\n8. org.springframework.web.bind.annotation.RequestMapping\n9. java.util.Optional.isPresent\n10. java.util.concurrent.ExecutorService.submit"
+    },
+    "50": {
+        "query": "Exposing Spring Boot actuator endpoints via Spring Security",
+        "GroundTruth": [
+            "org.springframework.security.config.annotation.web.builders.HttpSecurity.securityMatcher()",
+            "org.springframework.security.config.annotation.web.configurers.EndpointRequest.toAnyEndpoint()",
+            "org.springframework.security.config.annotation.web.configurers.EndpointRequest.excluding()",
+            "org.springframework.security.config.annotation.web.builders.HttpSecurity.authorizeHttpRequests()",
+            "org.springframework.security.config.annotation.web.builders.HttpSecurity.build()",
+            "org.springframework.security.config.annotation.web.AbstractRequestMatcherRegistry.anyRequest()",
+            "org.springframework.security.config.annotation.web.configurers.ExpressionUrlAuthorizationConfigurer.AuthorizedUrl.permitAll()"
+        ],
+        "answer": "1. org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest\n2. org.springframework.security.config.annotation.web.builders.HttpSecurity#authorizeRequests()\n3. org.springframework.security.config.annotation.web.builders.HttpSecurity#requestMatchers()\n4. org.springframework.security.config.annotation.web.builders.HttpSecurity#csrf()\n5. org.springframework.security.config.annotation.web.builders.HttpSecurity#httpBasic()\n6. org.springframework.security.config.annotation.web.builders.HttpSecurity#formLogin()\n7. org.springframework.security.config.annotation.web.builders.HttpSecurity#logout()\n8. org.springframework.security.config.annotation.web.builders.HttpSecurity#sessionManagement()\n9. org.springframework.security.config.annotation.web.builders.HttpSecurity#rememberMe()\n10. org.springframework.security.config.annotation.web.builders.HttpSecurity#exceptionHandling()"
+    },
+    "51": {
+        "query": "How to make half rounded border?",
+        "GroundTruth": [
+            "java.awt.geom.Path2D.moveTo()",
+            "java.awt.geom.Path2D.curveTo()",
+            "java.awt.geom.Path2D.lineTo()",
+            "java.awt.geom.Path2D.closePath()"
+        ],
+        "answer": "1. javax.swing.border.BorderFactory.createCompoundBorder()\n2. javax.swing.border.CompoundBorder.getOuterBorder()\n3. javax.swing.border.CompoundBorder.getInnerBorder()\n4. javax.swing.border.CompoundBorder.setOuterBorder()\n5. javax.swing.border.CompoundBorder.setInnerBorder()\n6. javax.swing.border.BorderFactory.createMatteBorder()\n7. javax.swing.border.MatteBorder.getMatteColor()\n8. javax.swing.border.MatteBorder.getBorderInsets()\n9. javax.swing.border.MatteBorder.setMatteColor()\n10. javax.swing.border.MatteBorder.setBorderInsets()"
+    },
+    "52": {
+        "query": "Updating AWS credentials",
+        "GroundTruth": [
+            "com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder.standard()",
+            "com.amazonaws.auth.STSAssumeRoleSessionCredentialsProvider.Builder.build()",
+            "com.amazonaws.auth.STSAssumeRoleSessionCredentialsProvider.Builder.Bulider()",
+            "com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder.withCredentials()",
+            "com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder.withRegion()",
+            "com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder.build()"
+        ],
+        "answer": "1. com.amazonaws.auth.AWSStaticCredentialsProvider\n2. com.amazonaws.auth.BasicAWSCredentials\n3. com.amazonaws.auth.DefaultAWSCredentialsProviderChain\n4. com.amazonaws.auth.EnvironmentVariableCredentialsProvider\n5. com.amazonaws.auth.InstanceProfileCredentialsProvider\n6. com.amazonaws.auth.profile.ProfileCredentialsProvider\n7. com.amazonaws.auth.STSAssumeRoleSessionCredentialsProvider\n8. com.amazonaws.auth.STSAssumeRoleWithWebIdentitySessionCredentialsProvider\n9. com.amazonaws.auth.SystemPropertiesCredentialsProvider\n10. com.amazonaws.auth.WebIdentityFederationSessionCredentialsProvider"
+    },
+    "53": {
+        "query": "Group a map into another mapped based on a property within the map",
+        "GroundTruth": [
+            "java.util.stream.Collectors.groupingBy()",
+            "java.util.Map.Entry.getKey()",
+            "java.util.Map.get"
+        ],
+        "answer": "1. java.util.stream.Collectors.groupingBy(Function<? super T,? extends K> classifier)\n2. java.util.stream.Collectors.toMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper)\n3. java.util.stream.Collectors.groupingByConcurrent(Function<? super T,? extends K> classifier)\n4. java.util.stream.Collectors.toConcurrentMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper)\n5. java.util.stream.Collectors.partitioningBy(Predicate<? super T> predicate)\n6. java.util.stream.Collectors.toCollection(Supplier<C> collectionFactory)\n7. java.util.stream.Collectors.toSet()\n8. java.util.stream.Collectors.toList()\n9. java.util.stream.Collectors.toMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper, BinaryOperator<U> mergeFunction)\n10. java.util.stream.Collectors.toMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper, BinaryOperator<U> mergeFunction, Supplier<M> mapSupplier)"
+    },
+    "54": {
+        "query": "Filter Out Duplicates from a Stream By Property Value",
+        "GroundTruth": [
+            "java.util.stream.distinct()"
+        ],
+        "answer": "1. java.util.stream.Collectors.toMap()\n2. java.util.stream.Collectors.groupingBy()\n3. java.util.stream.Collectors.toSet()\n4. java.util.stream.Stream.distinct()\n5. java.util.stream.Stream.filter()\n6. java.util.stream.Stream.map()\n7. java.util.stream.Stream.flatMap()\n8. java.util.stream.Stream.forEach()\n9. java.util.stream.Stream.sorted()\n10. java.util.stream.Stream.collect()"
+    },
+    "55": {
+        "query": "create a link with clicklistener on drawText",
+        "GroundTruth": [
+            "android.text.SpannableString.SpannableString()",
+            "android.text.SpannableString.setSpan",
+            "android.text.style.ClickableSpan.onClick",
+            "android.text.method.LinkMovementMethod.getInstance",
+            "android.widget.TextView.setMovementMethod",
+            "android.widget.TextView.setText"
+        ],
+        "answer": "1. javax.swing.JLabel.addMouseListener(java.awt.event.MouseListener)\n2. java.awt.Graphics2D.drawString(String, int, int)\n3. java.awt.event.MouseListener.mouseClicked(java.awt.event.MouseEvent)\n4. java.awt.event.MouseEvent.getPoint()\n5. java.awt.event.MouseEvent.getX()\n6. java.awt.event.MouseEvent.getY()\n7. javax.swing.JFrame.getContentPane()\n8. java.awt.Component.add(java.awt.Component, java.lang.Object)\n9. java.awt.event.MouseAdapter.mouseClicked(java.awt.event.MouseEvent)\n10. javax.swing.JButton.addActionListener(java.awt.event.ActionListener)"
+    },
+    "56": {
+        "query": "How to create Rest API in Jetty 12 using Handler.Abstract",
+        "GroundTruth": [
+            "org.eclipse.jetty.server.Request.getComponents()",
+            "org.eclipse.jetty.server.Request.getHttpURI().getQuery()",
+            "org.eclipse.jetty.server.Request.extractQueryParameters(org.eclipse.jetty.server.Request, java.nio.charset.StandardCharsets.UTF_8)",
+            "org.eclipse.jetty.util.Fields.getValue('Member')"
+        ],
+        "answer": "1. `org.eclipse.jetty.server.Handler.AbstractHandler.handle`: This method is used to handle requests in a Jetty server using an abstract handler.\n2. `org.eclipse.jetty.server.handler.AbstractHandler.doHandle`: This method is responsible for handling a request in a Jetty server using an abstract handler.\n3. `org.eclipse.jetty.server.Request.getHttpMethod`: This method is used to retrieve the HTTP method of a request in a Jetty server.\n4. `org.eclipse.jetty.server.Request.getPathInfo`: This method returns the path information of a request in a Jetty server.\n5. `org.eclipse.jetty.server.Request.getParameter`: This method is used to retrieve a parameter value from a request in a Jetty server.\n6. `org.eclipse.jetty.server.Request.getInputStream`: This method returns the input stream associated with a request in a Jetty server.\n7. `org.eclipse.jetty.server.Response.getWriter`: This method returns a writer to send response content to the client in a Jetty server.\n8. `org.eclipse.jetty.server.Response.setContentType`: This method sets the content type of the response in a Jetty server.\n9. `org.eclipse.jetty.server.Response.setStatus`: This method sets the status code of the response in a Jetty server.\n10. `org.eclipse.jetty.server.HttpConnection.getCurrentConnection`: This method returns the current HTTP connection object in a Jetty server."
+    },
+    "57": {
+        "query": "Deprecated KStreams TransformerSupplier to ProcessorSupplier",
+        "GroundTruth": [
+            "org.apache.kafka.streams.processor.api.ContextualProcessor.ContextualProcessor()"
+        ],
+        "answer": "1. org.apache.kafka.streams.kstream.TransformerSupplier\n2. org.apache.kafka.streams.processor.ProcessorSupplier"
+    },
+    "58": {
+        "query": "Problem using File Append in Log4j 2 with runtime variable substitutions",
+        "GroundTruth": [
+            "org.apache.logging.log4j.core.appender.routing.Route()"
+        ],
+        "answer": "1. org.apache.logging.log4j.core.appender.FileAppender.newBuilder()\n2. org.apache.logging.log4j.core.appender.FileAppender.withName(String)\n3. org.apache.logging.log4j.core.appender.FileAppender.withFileName(String)\n4. org.apache.logging.log4j.core.appender.FileAppender.withFilePattern(String)\n5. org.apache.logging.log4j.core.appender.FileAppender.withLayout(Layout)\n6. org.apache.logging.log4j.core.appender.FileAppender.build()\n7. org.apache.logging.log4j.core.LoggerConfig.addAppender(Appender, Level, Filter)\n8. org.apache.logging.log4j.core.LoggerConfig.getAppenders()\n9. org.apache.logging.log4j.core.config.Configuration.getLoggerConfig(String)\n10. org.apache.logging.log4j.core.config.Configuration.getRootLogger()"
+    },
+    "59": {
+        "query": "Jakarta CDI force bean construction/register legacy event listeners",
+        "GroundTruth": [
+            "jakarta.enterprise.inject.Instance.forEach",
+            "java.util.Collections.synchronizedSet",
+            "java.util.HashSet.HashSet()",
+            "java.util.Set.add"
+        ],
+        "answer": "1. Jakarta CDI: javax.enterprise.inject.Instance.select(Class)\n2. Jakarta CDI: javax.enterprise.inject.spi.CDI.get()\n3. Jakarta CDI: javax.enterprise.inject.spi.BeanManager.getReference(Bean, Type, CreationalContext)\n4. Jakarta CDI: javax.enterprise.inject.spi.Event.select(Class, Annotation...)\n5. Jakarta CDI: javax.enterprise.inject.spi.Extension.afterBeanDiscovery(ExtensionContext)\n6. Jakarta CDI: javax.enterprise.inject.spi.ProcessAnnotatedType.veto()\n7. Jakarta CDI: javax.enterprise.inject.spi.AfterDeploymentValidation.addDeploymentProblem(Throwable)\n8. Jakarta CDI: javax.enterprise.inject.spi.ObserverMethod.notify(Object)\n9. Jakarta CDI: javax.enterprise.context.RequestScoped\n10. Jakarta CDI: javax.enterprise.event.TransactionPhase"
+    },
+    "60": {
+        "query": "Java/Kotlin How do I iterate through a String, so that Combining characters stay with their base characters?",
+        "GroundTruth": [
+            "java.text.BreakIterator.getCharacterInstance",
+            "java.text.BreakIterator.setText",
+            "java.text.BreakIterator.first",
+            "java.text.BreakIterator.next",
+            "kotlin.sequences.SequenceBuilder.yield"
+        ],
+        "answer": "1. java.lang.String.charAt(int index)\n2. java.lang.String.codePointAt(int index)\n3. java.lang.String.codePointCount(int beginIndex, int endIndex)\n4. java.lang.Character.isLetter(int codePoint)\n5. java.lang.Character.isCombiningChar(int codePoint)\n6. java.text.BreakIterator.getCharacterInstance(Locale locale)\n7. java.text.BreakIterator.next()\n8. java.text.BreakIterator.current()\n9. java.text.Normalizer.normalize(String string, Normalizer.Form form)\n10. java.text.Normalizer.Form.NFD"
+    },
+    "61": {
+        "query": "How to print all types of read and write access list to class fields for each methods of class in Java with JavaParser library",
+        "GroundTruth": [
+            "com.github.javaparser.StaticJavaParser.parse",
+            "com.github.javaparser.ast.CompilationUnit.findAll",
+            "com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.getNameAsString",
+            "com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.findAll",
+            "com.github.javaparser.ast.body.FieldDeclaration.getVariables",
+            "com.github.javaparser.ast.body.MethodDeclaration.getNameAsString",
+            "com.github.javaparser.ast.body.MethodDeclaration.findAll",
+            "com.github.javaparser.ast.expr.Expression.getChildNodes",
+            "java.io.File.File()",
+            "java.util.ArrayList.ArrayList()",
+            "java.util.List.stream",
+            "java.util.stream.Collectors.toList"
+        ],
+        "answer": "1. `com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.getMethods()`\n2. `com.github.javaparser.ast.body.MethodDeclaration.getAccessSpecifier()`\n3. `com.github.javaparser.ast.body.MethodDeclaration.getParameters()`\n4. `com.github.javaparser.ast.body.MethodDeclaration.getType()`\n5. `com.github.javaparser.ast.body.MethodDeclaration.getBody()`\n6. `com.github.javaparser.ast.body.FieldDeclaration.getVariables()`\n7. `com.github.javaparser.ast.body.VariableDeclarator.getName()`\n8. `com.github.javaparser.ast.body.VariableDeclarator.getType()`\n9. `com.github.javaparser.ast.ModifierSet.getAccessSpecifier()`\n10. `com.github.javaparser.ast.ModifierSet.getModifiers()`"
+    },
+    "62": {
+        "query": "Unable to get micrometer metrics based on @Timed in springboot 3.2.2",
+        "GroundTruth": [
+            "io.micrometer.core.aop.TimedAspect.TimedAspect()"
+        ],
+        "answer": "1. org.springframework.boot.actuate.metrics.MetricsEndpoint.getTimeSeries\n2. org.springframework.boot.actuate.metrics.MetricsEndpoint.listNames\n3. org.springframework.boot.actuate.metrics.MetricsEndpoint.metric\n4. io.micrometer.core.instrument.MeterRegistry.get\n5. io.micrometer.core.instrument.MeterRegistry.timer\n6. io.micrometer.core.instrument.Timer.record\n7. io.micrometer.core.instrument.Timer.time\n8. io.micrometer.core.instrument.FunctionTimer.record\n9. io.micrometer.core.instrument.FunctionTimer.time\n10. io.micrometer.core.instrument.FunctionCounter.increment"
+    },
+    "63": {
+        "query": "Selecting a TableColumn within a Tableview to open a Form",
+        "GroundTruth": [
+            "javafx.scene.control.TableView.setRowFactory",
+            "javafx.scene.control.TableRow.TableRow",
+            "javafx.scene.control.ContextMenu.ContextMenu",
+            "javafx.scene.control.MenuItem.MenuItem",
+            "javafx.scene.control.MenuItem.setOnAction",
+            "javafx.scene.control.ContextMenu.getItems",
+            "javafx.collections.ObservableList.add",
+            "javafx.beans.property.ReadOnlyObjectProperty.addListener",
+            "javafx.scene.control.TableRow.itemProperty",
+            "javafx.scene.control.TableRow.setContextMenu"
+        ],
+        "answer": "1. javafx.scene.control.TableView.getSelectionModel()\n2. javafx.scene.control.TableView.getColumns()\n3. javafx.scene.control.TableView.getItems()\n4. javafx.scene.control.TableView.getSelectionModel().getSelectedItems()\n5. javafx.scene.control.TableColumn.getText()\n6. javafx.scene.control.TableColumn.getCellData()\n7. javafx.scene.control.TableColumn.setCellValueFactory()\n8. javafx.scene.control.TableColumn.getCellFactory()\n9. javafx.scene.control.TableView.setOnMouseClicked()\n10. javafx.scene.control.TableView.refresh()"
+    },
+    "64": {
+        "query": "Which Java class to use to store creation timestamp in Spring Boot?",
+        "GroundTruth": [
+            "java.time.Instant.ofEpochSecond(long epochSecond)",
+            "java.time.Instant.ofEpochSecond(long epochSecond, long nanoAdjustment)"
+        ],
+        "answer": "To store creation timestamp in Spring Boot, you can use the following Java API methods:\n\n1. java.time.LocalDateTime.now()\n   - Retrieves the current timestamp.\n\n2. java.time.format.DateTimeFormatter.ofPattern(String pattern)\n   - Creates a date time formatter for parsing and formatting dates and times.\n\n3. java.sql.Timestamp.valueOf(LocalDateTime dateTime)\n   - Converts the LocalDateTime object to a Timestamp object.\n\n4. org.springframework.data.annotation.CreatedDate\n   - Annotates a field to indicate the creation date should be automatically set.\n\n5. org.springframework.data.annotation.CreatedBy\n   - Annotates a field to indicate the creator of an entity.\n\n6. org.springframework.data.jpa.domain.support.AuditingEntityListener\n   - Provides auditing capabilities for entities.\n\n7. org.springframework.data.jpa.repository.JpaRepository\n   - A generic interface for working with Spring Data repositories.\n\n8. org.springframework.data.repository.CrudRepository.save(S entity)\n   - Saves an entity to the repository.\n\n9. javax.persistence.Column(nullable = false, updatable = false)\n   - Annotates a column in a database table to specify it as not nullable and not updatable.\n\n10. javax.persistence.Temporal(TemporalType.TIMESTAMP)\n    - Specifies the type of a temporal field in an entity to be of TIMESTAMP type."
+    },
+    "65": {
+        "query": "Virtual Threads don't work for POST request in Spring Boot WebFlux",
+        "GroundTruth": [
+            "org.aspectj.lang.ProceedingJoinPoint.proceed",
+            "org.springframework.core.task.AsyncTaskExecutor",
+            "java.lang.Thread.ofVirtual",
+            "java.lang.Thread.start",
+            "java.lang.Thread.join"
+        ],
+        "answer": "1. Virtual Threads: java.lang.Thread#startVirtualThread(Runnable)\n2. POST request: org.springframework.web.reactive.function.client.WebClient.RequestHeadersSpec#POST()\n3. Spring Boot: org.springframework.boot.SpringApplication#run()\n4. WebFlux: org.springframework.web.reactive.function.client.WebClient#build()\n5. java.lang.String: String#substring(int)\n6. java.util.ArrayList: ArrayList#add(E)\n7. java.util.HashMap: HashMap#get(Object)\n8. java.nio.file.Files: Files#readAllLines(Path)\n9. java.util.stream.Collectors: Collectors#toList()\n10. java.util.concurrent.ExecutorService: ExecutorService#execute(Runnable)"
+    },
+    "66": {
+        "query": "Find the remaining Enum",
+        "GroundTruth": [
+            "java.util.EnumSet<E>.complementOf(EnumSet<E> s)"
+        ],
+        "answer": "1. `java.util.stream.Stream#filter(Predicate)` - Filters elements based on the given predicate.\n2. `java.util.stream.Stream#map(Function)` - Transforms elements based on the given function.\n3. `java.util.stream.Stream#collect(Collector)` - Collects elements into a container based on the specified collector.\n4. `java.util.List#stream()` - Returns a sequential stream of the elements in the list.\n5. `java.util.Map#entrySet()` - Returns a set view of the mappings contained in the map.\n6. `java.util.Optional#get()` - Returns the value if present, otherwise throws an exception.\n7. `java.nio.file.Files#write(Path, byte[])` - Writes the given byte array to the file.\n8. `java.nio.file.Paths#get(String)` - Converts a path string into a `Path` object.\n9. `java.time.LocalDate#parse(CharSequence)` - Parses the given character sequence as a `LocalDate`.\n10. `java.time.LocalDateTime#now()` - Obtains the current date-time from the system clock."
+    },
+    "67": {
+        "query": "Run (execute) JUnit 5 Suites with Gradle task",
+        "GroundTruth": [
+            "org.gradle.api.tasks.TaskContainer.register",
+            "org.gradle.api.tasks.testing.Test.useJUnitPlatform",
+            "org.gradle.api.tasks.testing.Test.setTestClassesDirs",
+            "org.gradle.api.tasks.testing.Test.setClasspath",
+            "org.gradle.api.tasks.testing.Test.systemProperty",
+            "org.gradle.api.tasks.testing.Test.setIgnoreFailures",
+            "org.gradle.api.tasks.testing.Test.include"
+        ],
+        "answer": "1. org.junit.platform.console.ConsoleLauncher.execute(String... args)\n2. org.junit.platform.launcher.core.Launcher.execute(ExecutionRequest request)\n3. org.gradle.api.tasks.testing.junitplatform.tasks.JUnitPlatformTest.executeTests(TestExecutionSpec testExecutionSpec)\n4. org.junit.platform.suite.api.SelectClasspathPackages.includeClassNamePatterns(String... patterns)\n5. org.junit.platform.suite.api.SelectClasspathPackages.includeClassNames(String... classNames)\n6. org.gradle.api.internal.tasks.testing.JvmTestExecutionSpec.setForkEvery(int forkEvery)\n7. org.gradle.api.tasks.testing.Test.testLogging.events(String... events)\n8. org.junit.platform.suite.api.SelectPackages.includePackageNames(String... packageNames)\n9. org.gradle.api.tasks.testing.Test.setMaxParallelForks(int maxParallelForks)\n10. org.junit.platform.suite.api.SelectClasses.includeClasses(Class<?>... classes)"
+    },
+    "68": {
+        "query": "How to sort when Integers are stored as Strings in DB using Pageable in Springboot",
+        "GroundTruth": [
+            "org.springframework.data.repository.PagingAndSortingRepository.findByVideoIdSortedByStartTimeStamp",
+            "org.springframework.data.domain.Page"
+        ],
+        "answer": "1. java.lang.Integer.parseInt(String)\n2. java.util.Collections.sort(List<T>)\n3. java.util.Comparator.comparing(Function<T, U>)\n4. java.util.stream.Collectors.toList()\n5. java.util.stream.Stream.sorted()\n6. org.springframework.data.domain.PageRequest.of(int, int, Sort)\n7. org.springframework.data.domain.Sort.by(List<Sort.Order>)\n8. org.springframework.data.domain.Sort.Order.by(Direction, String)\n9. org.springframework.data.domain.Sort.Order.asc(String)\n10. org.springframework.data.domain.Sort.Order.desc(String)"
+    },
+    "69": {
+        "query": "Deadlock in Java with ReentrantLock and Lock",
+        "GroundTruth": [
+            "java.util.concurrent.locks.ReentrantLock.ReentrantLock()"
+        ],
+        "answer": "1. java.util.concurrent.locks.Lock.lock()\n2. java.util.concurrent.locks.Lock.unlock()\n3. java.util.concurrent.locks.Condition.await()\n4. java.util.concurrent.locks.Condition.signal()\n5. java.util.concurrent.locks.ReentrantLock()\n6. java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock.lock()\n7. java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock.unlock()\n8. java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock.lock()\n9. java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock.unlock()\n10. java.lang.Thread.sleep()"
+    },
+    "70": {
+        "query": "Show .bin video from web in a videoView/webView",
+        "GroundTruth": [
+            "java.net.URL.URL()",
+            "java.net.URL.openConnection",
+            "java.net.HttpURLConnection.setRequestMethod",
+            "java.net.HttpURLConnection.setConnectTimeout",
+            "java.net.HttpURLConnection.setReadTimeout",
+            "java.net.HttpURLConnection.connect",
+            "java.net.HttpURLConnection.getInputStream",
+            "java.io.InputStreamReader.InputStreamReader()",
+            "java.io.BufferedReader.BufferedReader()",
+            "java.io.BufferedReader.readLine",
+            "java.io.BufferedInputStream.BufferedInputStream()",
+            "java.io.BufferedInputStream.read",
+            "java.io.InputStream.close",
+            "java.io.InputStreamReader.close",
+            "java.io.BufferedReader.close",
+            "java.io.IOException.printStackTrace",
+            "java.net.MalformedURLException.printStackTrace",
+            "java.io.BufferedInputStream.close",
+            "android.graphics.BitmapFactory.decodeFile",
+            "android.app.Activity.runOnUiThread",
+            "android.widget.ImageView.setImageBitmap",
+            "java.io.FileOutputStream.close"
+        ],
+        "answer": "1. android.webkit.WebView.loadUrl(String url)\n2. android.widget.VideoView.setVideoURI(Uri uri)\n3. android.widget.VideoView.start()\n4. android.widget.VideoView.pause()\n5. android.widget.VideoView.stopPlayback()\n6. android.webkit.WebView.loadData(String data, String mimeType, String encoding)\n7. android.webkit.WebView.loadDataWithBaseURL(String baseUrl, String data, String mimeType, String encoding, String historyUrl)\n8. android.webkit.WebView.loadDataWithBaseURL(String baseUrl, String data, String mimeType, String encoding, String historyUrl)\n9. android.webkit.WebView.loadUrl(String url, Map<String, String> additionalHttpHeaders)\n10. android.webkit.WebView.loadUrl(String url, Map<String, String> additionalHttpHeaders)"
+    },
+    "71": {
+        "query": "How to update recipients of already sent DocuSign envelope?",
+        "GroundTruth": [
+            "com.docusign.esign.api.EnvelopesApi.EnvelopesApi()",
+            "com.docusign.esign.api.EnvelopesApi.updateRecipients",
+            "com.docusign.esign.model.Envelope.setEmailSubject",
+            "com.docusign.esign.model.Envelope.getRecipients",
+            "com.docusign.esign.model.RecipientsUpdateSummary.getRecipientUpdateResults",
+            "com.docusign.esign.model.RecipientsUpdateResult.getErrorDetails",
+            "com.docusign.esign.model.Recipient.setEmail"
+        ],
+        "answer": "To update recipients of an already sent DocuSign envelope in Java, you can use the following API methods:\n\n1. `com.docusign.esign.api.EnvelopesApi.updateRecipients`\n2. `com.docusign.esign.model.Recipients`\n3. `com.docusign.esign.model.RecipientUpdateResponse`\n4. `com.docusign.esign.model.RecipientUpdateRequest`\n5. `com.docusign.esign.model.EnvelopeRecipientTabs`\n6. `com.docusign.esign.model.EnvelopeRecipientTabs. RecipientUpdateRequestTabs`\n7. `com.docusign.esign.model.Tabs`\n8. `com.docusign.esign.model.Tabs.Tab`\n9. `com.docusign.esign.model.Tabs.RecipientUpdateRequestTabs`\n10. `com.docusign.esign.model.SignHereTab`"
+    },
+    "72": {
+        "query": "Proper way of concatenating lists with single elements in a single logical line in Java?",
+        "GroundTruth": [
+            "java.util.ArrayList.addAll",
+            "java.util.List.copyOf"
+        ],
+        "answer": "1. java.util.stream.Collectors.joining()\n2. java.lang.String.join()\n3. java.lang.StringBuilder.append()\n4. java.util.StringJoiner.add()\n5. java.util.stream.Collectors.collectingAndThen()\n6. java.util.Arrays.asList()\n7. java.util.ArrayList.addAll()\n8. java.util.Collections.addAll()\n9. java.util.stream.Stream.concat()\n10. org.apache.commons.lang3.StringUtils.join()"
+    },
+    "73": {
+        "query": "How can I create a java.net.URI with a query parameter that contains an ampersand in the value",
+        "GroundTruth": [
+            "javax.ws.rs.core.UriBuilder.UriBuilder()"
+        ],
+        "answer": "1. java.net.URI.create(String uri)\n2. java.net.URI.resolve(String relative)\n3. java.net.URI.getPath()\n4. java.net.URI.getQuery()\n5. java.net.URI.getRawQuery()\n6. java.net.URI.getRawFragment()\n7. java.net.URLEncoder.encode(String s, String encoding)\n8. java.net.URLDecoder.decode(String s, String encoding)\n9. java.net.HttpURLConnection.setRequestMethod(String method)\n10. java.net.HttpURLConnection.getResponseCode()"
+    },
+    "74": {
+        "query": "Use ConcurrentHashMap to replace HazelCast IMap with locking",
+        "GroundTruth": [
+            "java.util.concurrent.ConcurrentHashMap.computeIfPresent"
+        ],
+        "answer": "1. ConcurrentHashMap.putIfAbsent(key, value)\n2. ConcurrentHashMap.replace(key, oldValue, newValue)\n3. ConcurrentHashMap.remove(key, value)\n4. ConcurrentHashMap.computeIfAbsent(key, mappingFunction)\n5. ConcurrentHashMap.computeIfPresent(key, remappingFunction)\n6. ConcurrentHashMap.merge(key, value, remappingFunction)\n7. ConcurrentHashMap.search(key, searchFunction)\n8. ConcurrentHashMap.forEach(action)\n9. ConcurrentHashMap.getOrDefault(key, defaultValue)\n10. ConcurrentHashMap.replaceAll(function)"
+    },
+    "75": {
+        "query": "Convert String Array to xlsx using Apache poi?",
+        "GroundTruth": [
+            "org.apache.poi.xssf.streaming.SXSSFWorkbook.SXSSFWorkbook()",
+            "org.apache.poi.xssf.streaming.SXSSFWorkbook.createSheet",
+            "org.apache.poi.xssf.streaming.SXSSFSheet.createRow",
+            "org.apache.poi.xssf.streaming.SXSSFRow.createCell",
+            "org.apache.poi.xssf.streaming.SXSSFCell.setCellValue",
+            "java.util.concurrent.atomic.AtomicReference.AtomicReference()",
+            "java.util.stream.Stream.iterate",
+            "java.util.stream.Stream.limit",
+            "java.util.stream.Stream.forEach",
+            "java.nio.file.Files.newOutputStream",
+            "java.nio.file.Path.of",
+            "org.apache.poi.xssf.streaming.SXSSFWorkbook.write",
+            "java.io.OutputStream.flush",
+            "java.io.IOException.printStackTrace",
+            "java.lang.RuntimeException.RuntimeException()"
+        ],
+        "answer": "1. org.apache.poi.xssf.usermodel.XSSFWorkbook.createSheet(String sheetname)\n2. org.apache.poi.xssf.usermodel.XSSFSheet.createRow(int rowIndex)\n3. org.apache.poi.xssf.usermodel.XSSFRow.createCell(int columnIndex, CellType cellType)\n4. org.apache.poi.xssf.usermodel.XSSFCell.setCellValue(String value)\n5. org.apache.poi.xssf.usermodel.XSSFCell.setCellValue(boolean value)\n6. org.apache.poi.xssf.usermodel.XSSFFormulaEvaluator.evaluateAllFormulaCells(Workbook workbook)\n7. org.apache.poi.xssf.usermodel.XSSFCell.setCellValue(Date value)\n8. org.apache.poi.xssf.usermodel.XSSFCell.setCellValue(Calendar value)\n9. org.apache.poi.xssf.usermodel.XSSFWorkbook.write(OutputStream out)\n10. org.apache.poi.xssf.usermodel.XSSFWorkbook.close()"
+    },
+    "76": {
+        "query": "Unable to understand the time consumption by Java threads",
+        "GroundTruth": [
+            "java.lang.System.currentTimeMillis()"
+        ],
+        "answer": "1. java.lang.Thread.sleep(long millis)\n2. java.lang.System.currentTimeMillis()\n3. java.lang.Thread.start()\n4. java.lang.Thread.join()\n5. java.util.concurrent.TimeUnit.SECONDS.sleep(long seconds)\n6. java.util.concurrent.CountDownLatch.await()\n7. java.util.concurrent.Future.get()\n8. java.util.concurrent.Executors.newFixedThreadPool(int nThreads)\n9. java.util.concurrent.ScheduledExecutorService.schedule(Runnable command, long delay, TimeUnit unit)\n10. java.util.concurrent.ConcurrentHashMap.putIfAbsent(K key, V value)"
+    },
+    "77": {
+        "query": "Why does my ImageIcon disappear after using setLocation() on JFrame?",
+        "GroundTruth": [
+            "java.lang.Thread.sleep()"
+        ],
+        "answer": "1. `java.lang.String.toUpperCase()`\n2. `java.util.List.remove(Object)`\n3. `java.io.File.exists()`\n4. `java.util.HashMap.containsKey(Object)`\n5. `java.util.regex.Pattern.matcher(CharSequence)`\n6. `java.time.LocalDate.parse(CharSequence)`\n7. `java.net.URL.openConnection()`\n8. `java.nio.file.Files.delete(Path)`\n9. `java.util.stream.Stream.collect(Collector)`\n10. `java.awt.Graphics.drawString(String, int, int)`\n\nRegarding your question, the `ImageIcon` disappearing after using `setLocation()` on a `JFrame` might be related to how the components are being repainted or repositioned. Make sure the `ImageIcon` is still within the visible area after the frame's location is changed. You may need to call `repaint()` on the `JFrame` after changing its location to ensure all components are properly rendered."
+    },
+    "78": {
+        "query": "Spring Data JPA/ Hibernate get one column value based on the id",
+        "GroundTruth": [
+            "org.springframework.data.jpa.repository.JpaRepository.findById"
+        ],
+        "answer": "1. Spring Data JPA:\n   - org.springframework.data.jpa.repository.JpaRepository.findById(id)\n\n2. Hibernate:\n   - org.hibernate.Session.get(entityClass, id).getColumnValue(columnName)"
+    },
+    "79": {
+        "query": "Spark ignores Iceberg Nessie catalog",
+        "GroundTruth": [
+            "org.apache.spark.sql.SparkSession.read",
+            "org.apache.spark.sql.DataFrameReader.option",
+            "org.apache.spark.sql.DataFrameReader.csv",
+            "org.apache.spark.sql.Dataset.writeTo",
+            "org.apache.spark.sql.DataFrameWriter.createOrReplace"
+        ],
+        "answer": "1. java.lang.String.length() - Returns the length of the string.\n2. java.util.ArrayList.size() - Returns the number of elements in the list.\n3. java.util.HashMap.containsKey(Object key) - Returns true if the map contains the specified key.\n4. java.util.Collections.sort(List<T> list) - Sorts the elements in the list in ascending order.\n5. java.io.File.exists() - Returns true if the file or directory exists.\n6. java.time.LocalDateTime.now() - Returns the current date and time.\n7. java.util.regex.Pattern.matches(String regex, CharSequence input) - Returns true if the input matches the regex pattern.\n8. java.nio.file.Files.exists(Path path, LinkOption... options) - Tests whether a file exists.\n9. java.util.stream.Stream.count() - Returns the count of elements in the stream.\n10. java.util.concurrent.ExecutorService.shutdown() - Initiates an orderly shutdown of the executor service."
+    },
+    "80": {
+        "query": "Why is my image motion so choppy when moving it with keybindings?",
+        "GroundTruth": [
+            "java.awt.Toolkit.getDefaultToolkit",
+            "java.awt.Toolkit.sync"
+        ],
+        "answer": "Here are 10 Java API methods:\n\n1. java.util.List.add(int index, E element)\n2. java.util.HashMap.put(K key, V value)\n3. java.util.Collections.sort(List<T> list)\n4. java.util.String.split(String regex)\n5. java.lang.Math.random()\n6. java.io.FileInputStream.read(byte[] b)\n7. java.awt.Graphics.drawImage(Image img, int x, int y, ImageObserver observer)\n8. javax.swing.JFrame.setVisible(boolean b)\n9. java.net.URL.openConnection()\n10. java.sql.Statement.executeUpdate(String sql)\n\nAs for your question, the image motion may be choppy due to various reasons such as low frame rate, inefficient rendering code, or delays in the keybinding event handling. Without more details, it's hard to determine the exact cause."
+    },
+    "81": {
+        "query": "How to set the size of a DialogFragment in Android",
+        "GroundTruth": [
+            "androidx.fragment.app.DialogFragment.setOnShowListener",
+            "androidx.fragment.app.DialogFragment.getDialog",
+            "android.view.WindowManager.LayoutParams.width",
+            "android.view.WindowManager.LayoutParams.height",
+            "android.view.WindowManager.getDefaultDisplay",
+            "android.view.Display.getSize",
+            "android.view.Display.getMetrics",
+            "android.view.WindowInsets.getInsetsIgnoringVisibility"
+        ],
+        "answer": "Sure, here are 10 Java API methods that you might find useful:\n\n1. javax.swing.JFrame.setSize(int width, int height)\n2. java.util.HashMap.put(K key, V value)\n3. java.util.Collections.sort(List<T> list, Comparator<? super T> c)\n4. java.io.File.exists()\n5. java.lang.String.toLowerCase()\n6. java.util.regex.Pattern.matcher(CharSequence input)\n7. java.nio.file.Files.readAllLines(Path path)\n8. java.util.stream.Stream.filter(Predicate<? super T> predicate)\n9. java.util.concurrent.ExecutorService.submit(Callable<T> task)\n10. java.net.HttpURLConnection.getResponseCode()\n\nRegarding your question on how to set the size of a DialogFragment in Android, you can use the following method:\n\n- android.app.DialogFragment.setInitialSavedState(Bundle savedState)\n\nI hope this helps! Let me know if you need more information."
+    },
+    "82": {
+        "query": "Rendering properly using GridBagLayout",
+        "GroundTruth": [
+            "java.awt.GridBagConstraints.anchor",
+            "java.awt.GridBagConstraints.gridx",
+            "java.awt.GridBagConstraints.gridy",
+            "java.awt.GridBagConstraints.insets",
+            "java.awt.GridBagConstraints.fill",
+            "java.awt.GridBagConstraints.weightx",
+            "java.awt.GridBagConstraints.weighty",
+            "javax.swing.BorderFactory.createTitledBorder"
+        ],
+        "answer": "1. java.awt.GridBagConstraints#gridx\n2. java.awt.GridBagConstraints#gridy\n3. java.awt.GridBagConstraints#weightx\n4. java.awt.GridBagConstraints#weighty\n5. java.awt.GridBagConstraints#fill\n6. java.awt.GridBagConstraints#anchor\n7. java.awt.GridBagConstraints#insets\n8. java.awt.GridBagConstraints#ipadx\n9. java.awt.GridBagConstraints#ipady\n10. java.awt.GridBagConstraints#gridwidth"
+    },
+    "83": {
+        "query": "How do I implement executable directives in Quarkus GraphQL",
+        "GroundTruth": [
+            "io.smallrye.graphql.execution.context.SmallRyeContext.getDataFetchingEnvironment",
+            "graphql.language.SelectionSet.getChildren",
+            "graphql.language.Node.instanceof",
+            "graphql.language.Field.getName",
+            "java.util.List.stream",
+            "java.util.stream.Stream.filter",
+            "java.util.Optional.ifPresent",
+            "graphql.language.Field.getDirectives",
+            "java.util.List.size",
+            "java.util.List.get",
+            "java.util.List.add"
+        ],
+        "answer": "1. `io.quarkus.runtime.annotations.RegisterForReflection`\n2. `io.quarkus.arc.Unremovable`\n3. `io.quarkus.vertx.http.runtime.filters.Filter`\n4. `io.quarkus.vertx.http.runtime.filters.Filters`\n5. `io.quarkus.runtime.configuration.QuarkusConfigFactory`\n6. `io.quarkus.hibernate.orm.panache.runtime.JpaOperations`\n7. `io.quarkus.agroal.runtime.DataSources`\n8. `io.quarkus.runtime.annotations.ConfigGroup`\n9. `io.quarkus.smallrye.reactive.messaging.runtime.config.Broker\"\n10. `io.quarkus.scheduler.Scheduled`"
+    },
+    "84": {
+        "query": "How to adjust the hours in working hours calendar",
+        "GroundTruth": [
+            "java.time.LocalDate.of",
+            "java.time.LocalDateTime.of",
+            "java.time.Duration.between",
+            "java.time.LocalDateTime.plusDays",
+            "java.time.LocalDateTime.plusSeconds",
+            "java.time.LocalDate.getDayOfWeek",
+            "java.util.HashSet.add",
+            "java.util.HashMap.put",
+            "java.time.LocalDateTime.toLocalDate",
+            "java.time.LocalDateTime.toLocalTime",
+            "java.time.LocalTime.isBefore",
+            "java.time.LocalTime.isAfter",
+            "java.time.LocalTime.of",
+            "java.util.Set.contains",
+            "java.util.Map.containsKey",
+            "java.util.Optional.of",
+            "java.time.LocalDate.plusDays",
+            "java.time.LocalDate.getDayOfWeek.getValue",
+            "java.time.LocalDateTime.withHour",
+            "java.time.LocalDateTime.withMinute",
+            "java.time.LocalDateTime.withSecond",
+            "java.time.LocalDateTime.withNano"
+        ],
+        "answer": "1. java.util.Calendar.add(int field, int amount)\n2. java.util.Calendar.set(int field, int value)\n3. java.util.Calendar.get(int field)\n4. java.time.LocalDate.atStartOfDay()\n5. java.time.LocalDateTime.plusHours(long hours)\n6. java.time.LocalTime.plusHours(long hours)\n7. java.time.ZonedDateTime.withZoneSameInstant(ZoneId zone)\n8. java.time.format.DateTimeFormatter.parse(CharSequence text, TemporalQuery<T> query)\n9. java.time.DayOfWeek.plus(long days)\n10. java.time.temporal.TemporalAdjusters.next(DayOfWeek dayOfWeek)"
+    },
+    "85": {
+        "query": "how to add statement import into xml (schema/xsd) using java",
+        "GroundTruth": [
+            "org.w3c.dom.Document.getDocumentElement()"
+        ],
+        "answer": "1. javax.xml.parsers.DocumentBuilder\n2. org.w3c.dom.Document\n3. org.w3c.dom.Element\n4. org.w3c.dom.NodeList\n5. javax.xml.transform.TransformerFactory\n6. javax.xml.transform.Transformer\n7. javax.xml.transform.dom.DOMSource\n8. javax.xml.transform.stream.StreamResult\n9. org.w3c.dom.Attr\n10. javax.xml.xpath.XPathFactory"
+    },
+    "86": {
+        "query": "How can I ask the JVM if a file has been marked for deletion via File.deleteOnExit()?",
+        "GroundTruth": [
+            "java.lang.Class.forName",
+            "java.lang.Class.getDeclaredField",
+            "java.lang.reflect.Field.setAccessible",
+            "java.lang.reflect.Field.get",
+            "java.util.LinkedHashSet.LinkedHashSet()"
+        ],
+        "answer": "To check if a file has been marked for deletion via the `File.deleteOnExit()` method, you can use the following API method:\n\n1. `java.io.File.deleteOnExit()` - Marks the file to be deleted on JVM exit.\n   \nTo inquire if a file has been marked for deletion, you can use the following API methods:\n\n2. `java.io.File.exists()` - Checks if the file exists.\n3. `java.nio.file.Files.isReadable(Path)` - Checks if the file is readable.\n4. `java.nio.file.Files.isWritable(Path)` - Checks if the file is writable.\n5. `java.nio.file.Files.isExecutable(Path)` - Checks if the file is executable.\n6. `java.nio.file.Files.isRegularFile(Path)` - Checks if the path points to a regular file.\n7. `java.nio.file.Files.isDirectory(Path)` - Checks if the path points to a directory.\n8. `java.nio.file.Files.isSymbolicLink(Path)` - Checks if the path points to a symbolic link.\n9. `java.nio.file.Files.isHidden(Path)` - Checks if the file is hidden.\n10. `java.nio.file.Files.getAttribute(Path, String, LinkOption...)` - Gets the value of a file's attribute.\n\nBy combining these methods, you can check if a file exists and if it has been marked for deletion."
+    },
+    "87": {
+        "query": "H2 embedded database not initialized when using Spring's lazy initialization",
+        "GroundTruth": [
+            "org.springframework.boot.LazyInitializationExcludeFilter.forBeanTypes"
+        ],
+        "answer": "1. javax.sql.DataSource.getConnection()\n2. org.springframework.jdbc.core.JdbcTemplate.queryForObject()\n3. org.springframework.transaction.PlatformTransactionManager.getTransaction()\n4. org.springframework.orm.jpa.LocalEntityManagerFactoryBean.createEntityManager()\n5. org.springframework.context.annotation.Bean()\n6. org.springframework.context.annotation.Configuration()\n7. org.springframework.boot.autoconfigure.SpringBootApplication()\n8. org.springframework.web.bind.annotation.RestController\n9. org.springframework.web.bind.annotation.GetMapping\n10. org.springframework.web.bind.annotation.PathVariable"
+    },
+    "88": {
+        "query": "Java: Casting Object to primitive array using Class.cast()",
+        "GroundTruth": [
+            "java.lang.Class.cast"
+        ],
+        "answer": "1. `java.lang.Class.cast(Object)`\n2. `java.util.Arrays.asList(T...)`\n3. `java.util.List.toArray(IntFunction)`\n4. `java.lang.String.toCharArray()`\n5. `java.nio.ByteBuffer.array()`\n6. `java.util.stream.IntStream.toArray()`\n7. `java.util.stream.Stream.toArray(IntFunction)`\n8. `java.util.ArrayList.toArray(T[])`\n9. `java.util.LinkedList.toArray(T[])`\n10. `java.util.HashSet.toArray(T[])`"
+    },
+    "89": {
+        "query": "Deserializing Json from String with Rest Client and Object Mapper",
+        "GroundTruth": [
+            "com.fasterxml.jackson.databind.ObjectMapper.readValue"
+        ],
+        "answer": "1. `com.fasterxml.jackson.databind.ObjectMapper.readValue(String json, Class<T> valueType)`\n2. `com.fasterxml.jackson.databind.ObjectMapper.readerFor(Class<T> valueType)`\n3. `org.springframework.web.client.RestTemplate.getForObject(String url, Class<T> responseType)`\n4. `org.springframework.web.client.RestTemplate.postForObject(String url, Object request, Class<T> responseType)`\n5. `com.google.gson.Gson.fromJson(String json, Class<T> classOfT)`\n6. `com.google.gson.GsonBuilder.create()`\n7. `javax.json.Json.createReader(String reader)`\n8. `org.apache.commons.io.IOUtils.toString(InputStream input, Charset encoding)`\n9. `com.google.api.client.json.JsonFactory.fromInputStream(InputStream input, Charset charset)`\n10. `org.json.JSONObject(String json)`"
+    },
+    "90": {
+        "query": "Spring Boot 2.7 to SprintBoot3 Migration Issue with HttpClient",
+        "GroundTruth": [
+            "org.apache.hc.client5.http.impl.PoolingHttpClientConnectionManagerBuilder.create",
+            "org.apache.hc.client5.http.impl.PoolingHttpClientConnectionManagerBuilder.setDefaultSocketConfig",
+            "org.apache.hc.client5.http.impl.PoolingHttpClientConnectionManagerBuilder.build",
+            "org.apache.hc.client5.http.impl.classic.HttpClients.custom",
+            "org.apache.hc.client5.http.impl.classic.HttpClientBuilder.setProxy",
+            "org.apache.hc.client5.http.impl.classic.HttpClientBuilder.setConnectionManager",
+            "org.apache.hc.client5.http.impl.classic.HttpClientBuilder.build",
+            "org.apache.hc.core5.util.TimeValue.ofMilliseconds",
+            "org.apache.hc.core5.http.config.ConnectionConfig.custom",
+            "org.apache.hc.core5.http.config.ConnectionConfig.Builder.setTimeToLive",
+            "org.apache.hc.core5.http.config.ConnectionConfig.Builder.build"
+        ],
+        "answer": "1. org.springframework.boot.web.client.RestTemplateBuilder.build() - Create a new RestTemplate instance.\n2. org.springframework.http.client.HttpComponentsClientHttpRequestFactory.HttpComponentsClientHttpRequestFactory() - Create a new instance of the HttpComponentsClientHttpRequestFactory.\n3. org.springframework.web.client.RestTemplate.exchange() - Execute a HTTP request and receive a response.\n4. org.springframework.http.HttpHeaders.setContentType() - Set the Content-Type header.\n5. org.springframework.http.HttpHeaders.add() - Add a header value for the given header name.\n6. org.springframework.http.HttpEntity.getBody() - Get the body of the HttpEntity.\n7. org.springframework.http.ResponseEntity.getBody() - Get the body of the ResponseEntity.\n8. org.springframework.http.HttpMethod.POST - Represents the HTTP POST method.\n9. org.springframework.http.HttpStatus.OK - Represents the HTTP 200 OK status.\n10. org.springframework.http.HttpHeaders.setAccept() - Set the Accept header."
+    },
+    "91": {
+        "query": "Pausing the timer",
+        "GroundTruth": [
+            "java.util.concurrent.ScheduledExecutorService.scheduleWithFixedDelay(Runnable command, long initialDelay, long delay, TimeUnit unit)"
+        ],
+        "answer": "1. java.util.Timer#cancel()\n2. java.util.Timer#purge()\n3. java.util.TimerTask#cancel()\n4. java.util.concurrent.TimeUnit#sleep()\n5. java.util.concurrent.CountDownLatch#await()\n6. java.util.concurrent.CountDownLatch#countDown()\n7. java.util.concurrent.Semaphore#acquire()\n8. java.util.concurrent.Semaphore#tryAcquire()\n9. java.util.concurrent.CyclicBarrier#await()\n10. java.util.concurrent.Phaser#arriveAndAwaitAdvance()"
+    },
+    "92": {
+        "query": "How do I make Togglebutton work properly inside tableView column?",
+        "GroundTruth": [
+            "javafx.beans.property.BooleanProperty.addListener",
+            "javafx.beans.property.BooleanProperty",
+            "javafx.scene.control.TableColumn.setCellValueFactory",
+            "javafx.scene.control.TableColumn.setCellFactory",
+            "javafx.scene.control.ToggleButton",
+            "javafx.scene.control.cell.CheckBoxTableCell",
+            "javafx.scene.control.cell.CheckBoxTableCell.forTableColumn"
+        ],
+        "answer": "1. javafx.scene.control.TableColumn#setCellValueFactory\n2. javafx.scene.control.TableColumn#setCellFactory\n3. javafx.scene.control.TableColumn#setEditable\n4. javafx.scene.control.TableColumn#setOnEditCommit\n5. javafx.scene.control.TableColumn#setGraphic\n6. javafx.scene.control.ToggleButton#setUserData\n7. javafx.scene.control.ToggleButton#selectedProperty\n8. javafx.scene.control.ToggleButton#selectedProperty#addListener\n9. javafx.scene.control.TableColumn#setCellFactory\n10. javafx.scene.control.TableColumn#setGraphic\n\nTo make a ToggleButton work properly inside a tableView column, you can use the above API methods to set cell value factories, cell factories, editable properties, and handle edit commits. Additionally, you can use the setUserData method to store custom data in the ToggleButton, listen for changes in the selectedProperty, and update the graphic of the TableColumn as needed."
+    },
+    "93": {
+        "query": "Spring Hibernate 6 - Change application.properties environment on start",
+        "GroundTruth": [
+            "java.sql.DriverManager.registerDriver()"
+        ],
+        "answer": "1. `java.lang.String.trim()`\n2. `java.util.Collections.sort(List<T>)`\n3. `java.util.stream.Stream.collect(Collectors.toList())`\n4. `java.time.LocalDateTime.now()`\n5. `java.util.concurrent.Executors.newCachedThreadPool()`\n6. `java.net.URL.openConnection()`\n7. `java.util.regex.Pattern.matcher(CharSequence)`\n8. `javax.servlet.http.HttpServletRequest.getParameter(String)`\n9. `java.nio.file.Files.copy(Path, Path, CopyOption)`\n10. `org.springframework.beans.factory.annotation.Value`\n"
+    },
+    "94": {
+        "query": "Java LocalTime.parse working in spring boot on local PC but not working in Docker container",
+        "GroundTruth": [
+            "java.time.format.DateTimeFormatter.withLocale()"
+        ],
+        "answer": "1. java.time.LocalTime.parse(String): This method parses a string representation of a time and returns a LocalTime object.\n2. org.springframework.boot.SpringApplication.run(Class, String[]): This method starts a Spring Boot application by running the specified class and passing in any command line arguments.\n3. java.time.format.DateTimeFormatter.ofPattern(String): This method returns a DateTimeFormatter object based on the specified pattern.\n4. org.springframework.boot.SpringApplication.run(Class, String...): This method starts a Spring Boot application by running the specified class and passing in any command line arguments as an array.\n5. java.util.Arrays.asList(T...): This method returns a List object containing the specified elements.\n6. org.springframework.boot.SpringApplication.run(Class, String): This method starts a Spring Boot application by running the specified class and passing in the specified arguments.\n7. java.util.List.toArray(T[]): This method returns an array containing all of the elements in the specified list.\n8. java.lang.String.split(String): This method splits a string into an array of substrings based on a specified delimiter.\n9. java.util.regex.Pattern.compile(String): This method compiles the specified regular expression into a Pattern object.\n10. java.util.logging.Logger.getLogger(String): This method returns a Logger object with the specified name."
+    },
+    "95": {
+        "query": "JPanel overdraws overlapping JComcoBox",
+        "GroundTruth": [
+            "java.awt.Component.setBackground",
+            "java.awt.Component.repaint",
+            "java.awt.Container.add",
+            "java.awt.Container.setPreferredSize",
+            "java.awt.Container.setLayout",
+            "javax.swing.JFrame.JFrame()",
+            "javax.swing.JPanel.JPanel()",
+            "javax.swing.SwingUtilities.invokeLater",
+            "javax.swing.Timer.Timer()"
+        ],
+        "answer": "1. `javax.swing.JPanel.paintComponent(Graphics g)`\n2. `javax.swing.JComboBox.setBounds(int x, int y, int width, int height)`\n3. `javax.swing.JComboBox.addItem(Object item)`\n4. `javax.swing.JComboBox.removeItem(Object item)`\n5. `javax.swing.JComboBox.getSelectedIndex()`\n6. `javax.swing.JComboBox.setSelectedIndex(int index)`\n7. `javax.swing.JComboBox.setModel(ComboBoxModel aModel)`\n8. `javax.swing.JComboBox.addActionListener(ActionListener l)`\n9. `javax.swing.JComboBox.addItemListener(ItemListener aListener)`\n10. `java.awt.Container.remove(Component comp)`"
+    },
+    "96": {
+        "query": "Persisting an associated detached entity by cascade in Spring Data Jpa. Is it possible?",
+        "GroundTruth": [
+            "java.util.Optional.orElseGet",
+            "java.util.Set.add"
+        ],
+        "answer": "1. org.springframework.data.repository.CrudRepository.saveAll(Iterable<S> entities)\n2. javax.persistence.EntityManager.persist(Object entity)\n3. javax.persistence.EntityManager.merge(T entity)\n4. org.springframework.data.jpa.repository.JpaRepository.saveAndFlush(T entity)\n5. org.springframework.data.jpa.repository.JpaRepository.saveAll(Iterable<S> entities)\n6. org.springframework.data.jpa.repository.JpaRepository.flush()\n7. javax.persistence.EntityManager.refresh(Object entity)\n8. javax.persistence.EntityManager.find(Class<T> entityClass, Object primaryKey)\n9. javax.persistence.EntityManager.merge(Object entity)\n10. javax.persistence.EntityManager.refresh(Object entity)\n\nRegarding the question, persisting an associated detached entity by cascade in Spring Data JPA is possible by managing the cascading behavior in entity mappings or repository methods."
+    },
+    "97": {
+        "query": "It gives error since I closed the scanner in main method but I created a new scanner in the method",
+        "GroundTruth": [
+            "java.util.Scanner.nextLine",
+            "java.util.Scanner.parseInt",
+            "java.util.Scanner.parseDouble",
+            "java.io.PrintStream.println"
+        ],
+        "answer": "1. java.util.Scanner.close()\n2. java.util.Scanner.hasNext()\n3. java.util.Scanner.nextLine()\n4. java.util.HashMap.put()\n5. java.util.HashMap.containsKey()\n6. java.util.ArrayList.add()\n7. java.util.ArrayList.size()\n8. java.util.Collections.sort()\n9. java.util.stream.Collectors.toList()\n10. java.io.FileWriter.write()"
+    },
+    "98": {
+        "query": "Parallel service calls with Spring Boot 3.2 and virtual threads",
+        "GroundTruth": [
+            "java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()"
+        ],
+        "answer": "1. `java.util.concurrent.CompletableFuture.allOf()`\n2. `java.util.concurrent.ExecutorService.submit()`\n3. `java.util.concurrent.ForkJoinPool.commonPool()`\n4. `java.util.stream.Stream.parallel()`\n5. `java.util.concurrent.Flow.Publisher.subscribe()`\n6. `java.util.concurrent.CompletableFuture.thenCombineAsync()`\n7. `java.util.concurrent.ForkJoinPool.submit()`\n8. `java.util.concurrent.ExecutorService.invokeAll()`\n9. `java.util.concurrent.CompletableFuture.thenApplyAsync()`\n10. `java.util.concurrent.CountDownLatch.await()`"
+    },
+    "99": {
+        "query": "Difficulty capturing fast mouse movements in Java Swing paint app",
+        "GroundTruth": [
+            "java.awt.image.BufferedImage.BufferedImage()"
+        ],
+        "answer": "1. javax.swing.JPanel.addMouseMotionListener(MouseMotionListener l)\n2. java.awt.event.MouseMotionListener.mouseMoved(MouseEvent e)\n3. java.awt.event.MouseMotionListener.mouseDragged(MouseEvent e)\n4. java.awt.event.MouseEvent.getX()\n5. java.awt.event.MouseEvent.getY()\n6. java.awt.Robot.mouseMove(int x, int y)\n7. java.awt.Robot.mousePress(int buttons)\n8. java.awt.Robot.mouseRelease(int buttons)\n9. java.awt.Toolkit.getDefaultToolkit().getSystemEventQueue().push(EventQueue eq)\n10. java.awt.EventQueue.dispatchEvent(AWTEvent e)"
+    },
+    "100": {
+        "query": "Error in build org.mockito.exceptions.base.MockitoException: ClassCastException",
+        "GroundTruth": [
+            "org.mockito.Mockito.mock()"
+        ],
+        "answer": "1. java.util.List.addAll(Collection<? extends E> c)\n2. java.lang.String.substring(int beginIndex)\n3. java.util.HashMap.containsKey(Object key)\n4. java.io.BufferedReader.readLine()\n5. java.util.concurrent.TimeUnit.toMillis(long duration)\n6. java.nio.file.Files.createDirectory(Path dir, FileAttribute<?>... attrs)\n7. java.util.regex.Pattern.matcher(CharSequence input)\n8. java.net.HttpURLConnection.getResponseCode()\n9. java.util.Collections.sort(List<T> list, Comparator<? super T> c)\n10. java.util.concurrent.ExecutorService.submit(Callable<T> task)"
+    },
+    "101": {
+        "query": "Thread BLOCKED on InetAddress.getByName 0.0.0.0",
+        "GroundTruth": [
+            "java.net.InetAddress.getLocalHost()"
+        ],
+        "answer": "1. java.lang.Thread - public void sleep(long millis)\n2. java.net.InetAddress - public static InetAddress getByName(String host)\n3. java.net.Socket - public void connect(SocketAddress endpoint, int timeout)\n4. java.util.List - public boolean add(E e)\n5. java.util.Collections - public static void sort(List<T> list)\n6. java.util.HashMap - public V put(K key, V value)\n7. java.util.concurrent.ExecutorService - public void execute(Runnable command)\n8. java.util.regex.Pattern - public static Pattern compile(String regex)\n9. java.nio.file.Files - public static byte[] readAllBytes(Path path)\n10. java.io.BufferedReader - public String readLine()"
+    },
+    "102": {
+        "query": "Assertj: Using the index when asserting list elements via predicate",
+        "GroundTruth": [
+            "org.assertj.core.api.AbstractMapAssert<SELF,ACTUAL,K,V>.allSatisfy(BiConsumer<? super K,? super V> entryRequirements)"
+        ],
+        "answer": "1. java.util.List.indexOf(Object) - Returns the index of the first occurrence of the specified element in the list.\n2. java.util.List.lastIndexOf(Object) - Returns the index of the last occurrence of the specified element in the list.\n3. java.util.List.subList(int fromIndex, int toIndex) - Returns a new list that is a view of the portion of the original list between the specified fromIndex, inclusive, and toIndex, exclusive.\n4. java.util.List.removeIf(Predicate<? super E> filter) - Removes all elements from the list that satisfy the given predicate.\n5. java.util.List.replaceAll(UnaryOperator<E> operator) - Replaces each element of the list with the result of applying the given operator to that element.\n6. java.util.Map.containsKey(Object key) - Returns true if the map contains a mapping for the specified key.\n7. java.util.Map.containsValue(Object value) - Returns true if the map contains one or more mappings to the specified value.\n8. java.util.Map.getOrDefault(Object key, V defaultValue) - Returns the value to which the specified key is mapped, or defaultValue if the map contains no mapping for the key.\n9. java.util.Map.merge(K key, V value, BiFunction<? super V,? super V,? extends V> remappingFunction) - If the specified key is not already associated with a value or is associated with null, associates it with the given non-null value. Otherwise, replaces the associated value with the results of the given remapping function.\n10. java.util.Map.keySet() - Returns a Set view of the keys contained in the map."
+    },
+    "103": {
+        "query": "javafx pane white artifact when rendering text and rounded rect",
+        "GroundTruth": [
+            "javax.swing.JComponent.setBackground(Color bg)"
+        ],
+        "answer": "1. javafx.scene.layout.Pane - setCache(Boolean)\n2. javafx.scene.shape.Rectangle - setArcWidth(double)\n3. javafx.scene.shape.Rectangle - setArcHeight(double)\n4. javafx.scene.text.Text - setFont(Font)\n5. javafx.scene.text.Text - setFill(Paint)\n6. javafx.scene.text.Text - setText(String)\n7. javafx.scene.text.Text - setWrappingWidth(double)\n8. javafx.scene.text.Text - setX(double)\n9. javafx.scene.text.Text - setY(double)\n10. javafx.scene.text.Text - setLayoutX(double)"
+    },
+    "104": {
+        "query": "Java 21 virtual thread executor performing worse than executor with pooled OS threads?",
+        "GroundTruth": [
+            "java.util.concurrent.ForkJoinPool.commonPool()"
+        ],
+        "answer": "1. java.util.concurrent.ExecutorService#execute(Runnable command)\n2. java.util.stream.Stream#map(Function mapper)\n3. java.util.Collections#sort(List<T> list, Comparator<? super T> c)\n4. java.nio.file.Files#copy(Path source, Path target, CopyOption... options)\n5. java.time.LocalDate#parse(CharSequence text)\n6. java.util.regex.Pattern#compile(String regex)\n7. java.util.Arrays#stream(T[] array)\n8. java.net.HttpURLConnection#getRequestMethod()\n9. java.util.Optional#orElse(T other)\n10. java.util.Collections#synchronizedList(List<T> list)"
+    },
+    "105": {
+        "query": "How to determine how will springboot handle a field of json when converting it to a Dto?",
+        "GroundTruth": [
+            "java.util.Optional.isPresent",
+            "org.springframework.data.repository.OptionalWrapper.findByName"
+        ],
+        "answer": "1. com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY\n2. com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY\n3. com.fasterxml.jackson.annotation.JsonProperty.Access.AUTO\n4. org.springframework.boot.json.JsonParserFactory#getJsonParser\n5. org.springframework.boot.json.JsonParser#parseMap\n6. org.springframework.boot.json.JsonParser#parseList\n7. org.springframework.boot.json.JsonParser#parseObject\n8. org.springframework.boot.json.JsonParser#parseArray\n9. org.springframework.boot.json.JsonParser#parseValue\n10. org.springframework.boot.json.JsonParser#parseString"
+    },
+    "106": {
+        "query": "How to specify partition count on cache creation using Ignite thin client?",
+        "GroundTruth": [
+            "org.apache.ignite.configuration.CacheConfiguration.setAffinity",
+            "org.apache.ignite.configuration.CacheConfiguration.CacheConfiguration()",
+            "org.apache.ignite.cache.affinity.rendezvous.RendezvousAffinityFunction.setPartitions",
+            "org.apache.ignite.cache.affinity.rendezvous.RendezvousAffinityFunction.RendezvousAffinityFunction()",
+            "java.lang.String"
+        ],
+        "answer": "To specify partition count on cache creation using Ignite thin client, you can use the following API method:\n\n1. org.apache.ignite.client.ClientCacheConfiguration.setAffinityPartitionCount(int partitionCount)\n\nThis method allows you to set the number of partitions for the cache created using Ignite thin client."
+    },
+    "107": {
+        "query": "Java 21 structured concurrency, need predictable subtask exception ordering",
+        "GroundTruth": [
+            "java.util.concurrent.StructuredTaskScope.StructuredTaskScope()"
+        ],
+        "answer": "1. `CompletableFuture` - `thenApply`\n   (java.util.concurrent.CompletableFuture.thenApply)\n\n2. `CompletableFuture` - `handle`\n   (java.util.concurrent.CompletableFuture.handle)\n\n3. `CompletableFuture` - `thenCompose`\n   (java.util.concurrent.CompletableFuture.thenCompose)\n\n4. `CompletableFuture` - `exceptionally`\n   (java.util.concurrent.CompletableFuture.exceptionally)\n\n5. `CompletableFuture` - `exceptionallyCompose`\n   (java.util.concurrent.CompletableFuture.exceptionallyCompose)\n\n6. `CompletableFuture` - `whenComplete`\n   (java.util.concurrent.CompletableFuture.whenComplete)\n\n7. `CompletableFuture` - `handleAsync`\n   (java.util.concurrent.CompletableFuture.handleAsync)\n\n8. `CompletableFuture` - `handleAsync`\n   (java.util.concurrent.CompletableFuture.handleAsync)\n\n9. `CompletableFuture` - `thenApplyAsync`\n   (java.util.concurrent.CompletableFuture.thenApplyAsync)\n\n10. `CompletableFuture` - `thenComposeAsync`\n    (java.util.concurrent.CompletableFuture.thenComposeAsync)"
+    },
+    "108": {
+        "query": "How to sort a list of objects ascending by a property, then descending by another property in Java?",
+        "GroundTruth": [
+            "java.util.Comparator.comparing",
+            "java.util.Comparator.reverseOrder"
+        ],
+        "answer": "To sort a list of objects ascending by one property, then descending by another property in Java, you can use the following API methods:\n\n1. java.util.Collections.sort(List<T>, Comparator<? super T>)\n2. java.util.Comparator.comparing(Function<? super T, ? extends U>)\n3. java.util.Comparator.thenComparing(Comparator<? super T>)\n4. java.util.Comparator.reversed()\n5. java.util.Collections.reverse(List<?>)\n6. java.util.Collections.reverseOrder()\n7. java.util.Collections.sort(List<T>)\n8. java.util.Collections.sort(List<T>, Comparator<? super T>)\n9. java.util.Comparator.comparingInt(ToIntFunction<? super T>)\n10. java.util.Comparator.comparingLong(ToLongFunction<? super T>)"
+    },
+    "109": {
+        "query": "Android Studio, java, onActivityResult is not being triggered using Intent",
+        "GroundTruth": [
+            "android.content.Intent.putExtra",
+            "android.app.Activity.setResult",
+            "android.app.Activity.finish",
+            "androidx.activity.result.ActivityResultLauncher.launch"
+        ],
+        "answer": "1. Android Studio: android.content.Intent.putExtra(String, String)\n2. Android Studio: android.content.Intent.putExtra(String, Serializable)\n3. Android Studio: android.content.Intent.setAction(String)\n4. Java: java.util.ArrayList.add(E)\n5. Java: java.util.HashMap.put(K, V)\n6. Java: java.io.FileReader.read()\n7. Java: java.util.Collections.sort(List<T>)\n8. Java: java.util.Scanner.nextLine()\n9. Java: java.net.URL.openConnection()\n10. Java: javax.swing.JOptionPane.showMessageDialog(Component, Object)"
+    },
+    "110": {
+        "query": "Mockito - doThrow (or thenThrow) with Exception constructed with passed argument",
+        "GroundTruth": [
+            "org.mockito.stubbing.OngoingStubbing.thenAnswer"
+        ],
+        "answer": "1. Mockito - org.mockito.Mockito.doThrow(java.lang.Throwable... throwables)\n2. Mockito - org.mockito.Mockito.doThrow(java.lang.Class<? extends java.lang.Throwable> throwableType)\n3. Mockito - org.mockito.Mockito.doThrow(java.lang.Class<? extends java.lang.Throwable> throwableType, java.lang.String message)\n4. Mockito - org.mockito.Mockito.doThrow(java.lang.Throwable throwable)\n5. Mockito - org.mockito.Mockito.doAnswer(org.mockito.stubbing.Answer answer)\n6. Mockito - org.mockito.Mockito.doNothing()\n7. Mockito - org.mockito.Mockito.doReturn(java.lang.Object toBeReturned)\n8. Mockito - org.mockito.Mockito.doReturn(java.lang.Object toBeReturned, java.lang.Object... nextToBeReturned)\n9. Mockito - org.mockito.Mockito.doCallRealMethod()\n10. Mockito - org.mockito.Mockito.doNothing(java.lang.Object toBeReturned, java.lang.Object... nextToBeReturned)"
+    },
+    "111": {
+        "query": "How to obtain an Executor?",
+        "GroundTruth": [
+            "java.util.concurrent.ExecutorService.__init__",
+            "java.util.concurrent.Executor.newCachedThreadPool()",
+            "java.util.concurrent.Executor.newFixedThreadPool()",
+            "java.util.concurrent.Executor.newVirtualThreadPerTaskExecutor()"
+        ],
+        "answer": "1. java.util.concurrent.Executors.newCachedThreadPool()\n2. java.util.concurrent.Executors.newFixedThreadPool(int n)\n3. java.util.concurrent.Executors.newSingleThreadExecutor()\n4. java.util.concurrent.Executors.newScheduledThreadPool(int corePoolSize)\n5. java.util.concurrent.Executors.newSingleThreadScheduledExecutor()\n6. java.util.concurrent.Executors.newWorkStealingPool()\n7. java.util.concurrent.Executors.newFixedThreadPool(int n, ThreadFactory threadFactory)\n8. java.util.concurrent.Executors.newSingleThreadExecutor(ThreadFactory threadFactory)\n9. java.util.concurrent.Executors.newScheduledThreadPool(int corePoolSize, ThreadFactory threadFactory)\n10. java.util.concurrent.Executors.newWorkStealingPool(int parallelism)\n\nTo obtain an Executor, you can use one of the `Executors` factory methods listed above based on your requirements."
+    },
+    "112": {
+        "query": "Java PKCS7 signature issue",
+        "GroundTruth": [
+            "java.security.cert.X509Certificate.getEncoded(String encoding)"
+        ],
+        "answer": "1. java.security.Signature.verify(byte[] signature)\n2. java.security.KeyStore.getInstance(String type)\n3. java.security.cert.CertificateFactory.getInstance(String type)\n4. java.security.cert.Certificate.getPublicKey()\n5. java.security.cert.X509Certificate.checkValidity()\n6. java.security.Key.getEncoded()\n7. java.security.KeyFactory.getInstance(String algorithm)\n8. java.security.KeyPairGenerator.getInstance(String algorithm)\n9. java.security.SecureRandom.getInstance(String algorithm)\n10. javax.crypto.Cipher.init(int opmode, Key key)"
+    },
+    "113": {
+        "query": "GraphQL alias/change name of input type field name",
+        "GroundTruth": [
+            "graphql.schema.DataFetchingEnvironment.getArguments"
+        ],
+        "answer": "1. `com.graphql-java:graphql-java:14.0` - `transformedName` in `GraphQLType`\n2. `com.graphql-java:graphql-java:14.0` - `withInputTypeName` in `GraphQLArgument`\n3. `com.graphql-java:graphql-java:14.0` - `withName` in `GraphQLInputObjectType`\n4. `com.graphql-java:graphql-java:14.0` - `withName` in `GraphQLInputObjectType`\n5. `com.graphql-java:graphql-java:14.0` - `transformedName` in `GraphQLFieldDefinition`\n6. `com.graphql-java:graphql-java:14.0` - `transformedName` in `GraphQLType`\n7. `com.graphql-java:graphql-java:14.0` - `transformedName` in `GraphQLType`\n8. `com.graphql-java:graphql-java:14.0` - `transformedName` in `GraphQLFieldDefinition`\n9. `com.graphql-java:graphql-java:14.0` - `withName` in `GraphQLObjectType`\n10. `com.graphql-java:graphql-java:14.0` - `withName` in `GraphQLInputObjectType`"
+    },
+    "114": {
+        "query": "Complex Java 17 regex with multiple token types and segments",
+        "GroundTruth": [
+            "java.util.regex.Pattern.compile",
+            "java.util.regex.Matcher.find",
+            "java.util.regex.Matcher.group",
+            "java.util.List.of"
+        ],
+        "answer": "1. `java.util.regex.Pattern.compile(String regex)`\n2. `java.util.regex.Matcher.matches()`\n3. `java.util.regex.Matcher.group()`\n4. `java.util.regex.Matcher.find()`\n5. `java.util.regex.Matcher.start()`\n6. `java.util.regex.Matcher.end()`\n7. `java.util.regex.Matcher.replaceAll(String replacement)`\n8. `java.util.regex.Matcher.quoteReplacement(String s)`\n9. `java.util.regex.Pattern.quote(String s)`\n10. `java.util.regex.Pattern.split(CharSequence input)`"
+    },
+    "115": {
+        "query": "Deprecated Environment.getExternalStorageDirectory().getAbsolutePath() returns different values than the new one getExternalFilesDir(null)?",
+        "GroundTruth": [
+            "android.os.Environment.getExternalStorageDirectory().getAbsolutePath()"
+        ],
+        "answer": "1. Deprecated Method: `android.os.Environment.getExternalStorageDirectory().getAbsolutePath()`\n   New Method: `android.content.Context.getExternalFilesDir(null)`\n\n2. `java.util.ArrayList.addAll(java.util.Collection)`\n\n3. `java.lang.String.contains(java.lang.CharSequence)`\n\n4. `java.util.HashMap.containsKey(java.lang.Object)`\n\n5. `java.util.ArrayList.get(int)`\n\n6. `java.lang.String.indexOf(java.lang.String)`\n\n7. `java.util.List.isEmpty()`\n\n8. `java.util.Arrays.sort(java.lang.Object[])`\n\n9. `java.util.Collections.reverse(java.util.List)`\n\n10. `java.util.Scanner.nextLine()`"
+    },
+    "116": {
+        "query": "set perspective camera as subscene camera in fxml file",
+        "GroundTruth": [
+            "javafx.scene.PerspectiveCamera.PerspectiveCamera()",
+            "javafx.util.Builder.Builder()",
+            "javafx.util.BuilderFactory.BuilderFactory()"
+        ],
+        "answer": "1. javafx.scene.SubScene.setCamera(javafx.scene.Camera)\n2. javafx.scene.PerspectiveCamera\n3. javafx.scene.PerspectiveCamera.setFieldOfView(double)\n4. javafx.fxml.FXMLLoader.load(java.net.URL)\n5. javafx.fxml.FXMLLoader.getNamespace()\n6. javafx.fxml.Initializable\n7. javafx.fxml.Initializable.initialize(java.net.URL, java.util.ResourceBundle)\n8. javafx.fxml.Initializable.initialize(javafx.fxml.FXMLLoader, java.net.URL, java.util.ResourceBundle)\n9. javafx.fxml.FXMLLoader.getController()\n10. javafx.fxml.FXMLLoader.setLocation(java.net.URL)"
+    },
+    "117": {
+        "query": "Exception javax/management/openmbean/CompositeData using AMQP-client in WildFly built-in ActiveMQ Artemis server",
+        "GroundTruth": [
+            "org.apache.activemq.artemis.protocol.amqp.__init__"
+        ],
+        "answer": "1. `javax.management.openmbean.CompositeData.get(java.lang.String)` - Returns the value associated with the specified key in the CompositeData.\n2. `javax.management.openmbean.CompositeData.containsKey(java.lang.String)` - Checks whether the CompositeData contains a value for the specified key.\n3. `javax.management.openmbean.CompositeData.values()` - Returns a Collection view of the CompositeData values.\n4. `javax.management.openmbean.CompositeData.keySet()` - Returns a Set view of the CompositeData keys.\n5. `javax.management.openmbean.CompositeData.containsValue(java.lang.Object)` - Checks whether the CompositeData contains the specified value.\n6. `javax.management.openmbean.CompositeData.equals(java.lang.Object)` - Compares this CompositeData with another object for equality.\n7. `javax.management.openmbean.CompositeData.hashCode()` - Returns the hash code value for the CompositeData.\n8. `javax.management.openmbean.CompositeData.toString()` - Returns a string representation of the CompositeData.\n9. `javax.management.openmbean.CompositeData.size()` - Returns the number of key-value pairs in the CompositeData.\n10. `javax.management.openmbean.CompositeData.getCompositeType()` - Returns the CompositeType describing the type of the CompositeData."
+    },
+    "118": {
+        "query": "Keep ordering by merging multiple slow sources in akka streams",
+        "GroundTruth": [
+            "akka.stream.javadsl.Source.from",
+            "akka.stream.javadsl.Source.map",
+            "akka.stream.javadsl.Source.flatMapConcat",
+            "akka.stream.javadsl.Source.buffer",
+            "akka.stream.javadsl.Source.preMaterialize",
+            "akka.japi.Pair.second"
+        ],
+        "answer": "1. akka.stream.scaladsl.Source.merge\n2. akka.stream.scaladsl.Flow.mapAsync\n3. akka.stream.scaladsl.Flow.buffer\n4. akka.stream.scaladsl.Flow.zip\n5. akka.stream.scaladsl.Flow.flatMapConcat\n6. akka.stream.scaladsl.Flow.flatMapMerge\n7. akka.stream.scaladsl.Flow.groupedWithin\n8. akka.stream.scaladsl.Flow.takeWithin\n9. akka.stream.scaladsl.Flow.buffered\n10. akka.stream.scaladsl.Flow.fold"
+    },
+    "119": {
+        "query": "In PDFBox, annotations appear in the rendered image but not in an imported object",
+        "GroundTruth": [
+            "org.apache.pdfbox.rendering.PDFRenderer.PDFRenderer()",
+            "org.apache.pdfbox.rendering.PDFRenderer.setAnnotationsFilter"
+        ],
+        "answer": "1. PDFTextStripper.extractText - org.apache.pdfbox.text.PDFTextStripper.extractText\n2. PDFTextStripper.setStartPage - org.apache.pdfbox.text.PDFTextStripper.setStartPage\n3. PDDocument.load - org.apache.pdfbox.pdmodel.PDDocument.load\n4. PDDocument.save - org.apache.pdfbox.pdmodel.PDDocument.save\n5. PDPage.getAnnotations - org.apache.pdfbox.pdmodel.PDPage.getAnnotations\n6. PDAnnotation.isInvisible - org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotation.isInvisible\n7. PDAnnotation.getRectangle - org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotation.getRectangle\n8. PDPage.getContents - org.apache.pdfbox.pdmodel.PDPage.getContents\n9. PDPage.getMediaBox - org.apache.pdfbox.pdmodel.PDPage.getMediaBox\n10. PDDocument.getDocumentCatalog - org.apache.pdfbox.pdmodel.PDDocument.getDocumentCatalog"
+    },
+    "120": {
+        "query": "Spring Boot @Cachebale annotation not working as expected",
+        "GroundTruth": [
+            "org.springframework.boot.ApplicationRunner.run"
+        ],
+        "answer": "1. java.util.stream.Stream.collect\n2. java.util.Map.putIfAbsent\n3. java.nio.file.Files.readAllLines\n4. java.util.Optional.orElseThrow\n5. java.util.List.replaceAll\n6. java.time.LocalDate.parse\n7. java.util.concurrent.ExecutorService.submit\n8. javax.servlet.http.HttpServletRequest.getHeader\n9. java.util.regex.Pattern.matcher\n10. java.nio.charset.Charset.defaultCharset"
+    },
+    "121": {
+        "query": "In Java, How to fragment String according to Font.canDisplay method",
+        "GroundTruth": [
+            "java.text.AttributedString.addAttribute",
+            "java.text.AttributedString.AttributedString()",
+            "java.text.StringCharacterIterator.getIndex",
+            "java.text.StringCharacterIterator.StringCharacterIterator",
+            "java.awt.Font.canDisplayUpTo",
+            "java.awt.Font.deriveFont",
+            "java.lang.String.length",
+            "java.lang.String.codePointAt",
+            "java.lang.String.format",
+            "java.util.List.get"
+        ],
+        "answer": "1. java.awt.Font.canDisplay - Determine if a particular character can be displayed using this Font.\n2. java.lang.String.length - Get the length of the String.\n3. java.lang.String.charAt - Get the character at a specific index in the String.\n4. java.lang.String.substring - Get a sub-string of the original String.\n5. java.util.Arrays.copyOfRange - Copy a specific range of elements from an array.\n6. java.util.regex.Pattern.compile - Compile a regular expression pattern.\n7. java.util.regex.Matcher.find - Find the next subsequence of the input sequence that matches the pattern.\n8. java.util.Locale.getDisplayName - Get the display name of a Locale.\n9. java.text.DateFormat.parse - Parse a date/time string into a Date object.\n10. java.time.LocalDateTime.format - Format a LocalDateTime into a String according to the specified formatter."
+    },
+    "122": {
+        "query": "JavaFX Canvas TextFill Rotate",
+        "GroundTruth": [
+            "javafx.scene.canvas.Canvas.getGraphicsContext2D",
+            "javafx.scene.canvas.GraphicsContext.clearRect",
+            "javafx.scene.canvas.GraphicsContext.fillText",
+            "javafx.scene.canvas.GraphicsContext.save",
+            "javafx.scene.canvas.GraphicsContext.restore",
+            "javafx.scene.canvas.GraphicsContext.setTransform",
+            "javafx.scene.layout.BorderPane.setBottom",
+            "javafx.scene.layout.BorderPane.setCenter",
+            "javafx.scene.layout.Pane.getChildren",
+            "javafx.scene.text.Text.Text()",
+            "javafx.scene.text.Text.setFont",
+            "javafx.scene.text.Text.setFill",
+            "javafx.scene.text.Text.setRotate",
+            "javafx.scene.text.Text.getBoundsInLocal",
+            "javafx.scene.transform.Rotate.Rotate()"
+        ],
+        "answer": "1. JavaFX - Canvas: javafx.scene.canvas.Canvas\n2. JavaFX - TextFill: javafx.scene.text.Text.setTextFill()\n3. JavaFX - Rotate: javafx.scene.transform.Rotate\n4. JavaFX - Translate: javafx.scene.transform.Translate\n5. JavaFX - Scale: javafx.scene.transform.Scale\n6. Java - FileInputStream: java.io.FileInputStream\n7. Java - File: java.io.File\n8. Java - Socket: java.net.Socket\n9. Java - Collections.sort(): java.util.Collections.sort()\n10. Java - HashMap put(): java.util.HashMap.put()"
+    },
+    "123": {
+        "query": "How to RecursiveComparisonConfiguration in AssertJ?",
+        "GroundTruth": [
+            "org.assertj.core.api.AbstractAssert.usingRecursiveComparison()"
+        ],
+        "answer": "To use the `RecursiveComparisonConfiguration` in AssertJ, you can use the following method:\n\n1. `RecursiveComparisonAssert` - `org.assertj.core.api.RecursiveComparisonAssert`\n\n   This method allows you to configure and perform recursive comparisons.\n\nTo perform a recursive comparison, you can configure the `RecursiveComparisonConfiguration` with the following methods:\n\n2. `ignoreFields` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#ignoreFields(String...)`\n   \n   Allows you to ignore specified fields during comparison.\n\n3. `ignoreFieldsMatchingRegexes` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#ignoreFieldsMatchingRegexes(String...)`\n   \n   Allows you to ignore fields that match the specified regex patterns.\n\n4. `withStrictTypeChecking` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withStrictTypeChecking()`\n   \n   Enables strict type checking during comparison.\n\n5. `withEqualsForType` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withEqualsForType(Class<?>, BiPredicate<?, ?>)`\n   \n   Allows you to specify a custom equality check for a specific type.\n\n6. `withIgnoreAllOverriddenEquals` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withIgnoreAllOverriddenEquals()`\n   \n   Ignores all overridden `equals` methods during comparison.\n\n7. `withEqualsIgnoreNullFields` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withEqualsIgnoreNullFields()`\n   \n   Ignores null fields during comparison using `equals`.\n\n8. `withEqualsForFields` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withEqualsForFields(Map<String, BiPredicate<?, ?>>)`\n   \n   Allows you to specify custom equality checks for specific fields.\n\n9. `withCircularityCheck` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withCircularityCheck()`\n   \n   Performs a circularity check during comparison.\n\n10. `withComparatorForFields` - `org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration#withComparatorForFields(Map<String, Comparator<?>>)`\n   \n   Allows you to specify a custom comparator for specific fields."
+    },
+    "124": {
+        "query": "Trying to make an object, use it and then store it a list using a single statement",
+        "GroundTruth": [
+            "java.util.ArrayList.add",
+            "java.util.List.of"
+        ],
+        "answer": "1. java.util.ArrayList.add(Object)\n2. java.util.List.get(int)\n3. java.util.LinkedList.addAll(Collection)\n4. java.util.HashMap.put(Object, Object)\n5. java.util.HashSet.add(Object)\n6. java.util.Collections.sort(List)\n7. java.util.Arrays.asList(Object[])\n8. java.util.String.join(CharSequence, Iterable)\n9. java.util.Optional.of(Object)\n10. java.io.BufferedWriter.write(String)"
+    },
+    "125": {
+        "query": "Javafx textfield expanding to width of popup window",
+        "GroundTruth": [
+            "javafx.scene.control.Control.USE_PREF_SIZE"
+        ],
+        "answer": "1. javafx.scene.control.TextField.setPrefWidth(double)\n2. javafx.stage.PopupWindow.getWidth()\n3. javafx.stage.PopupWindow.setX(double)\n4. javafx.stage.PopupWindow.setY(double)\n5. javafx.stage.PopupWindow.show()\n6. javafx.stage.PopupWindow.hide()\n7. javafx.stage.PopupWindow.setResizable(boolean)\n8. javafx.scene.Scene.getWindow()\n9. javafx.stage.WindowEvent.consume()\n10. javafx.scene.layout.Region.setPrefWidth(double)"
+    },
+    "126": {
+        "query": "Error in module system when registering controlsFX validator for combo box in JavaFX project",
+        "GroundTruth": [
+            "java.lang.module.ModuleDescriptor.Opens.of"
+        ],
+        "answer": "1. java.util.HashMap.put()\n2. java.util.ArrayList.add()\n3. java.util.Collections.sort()\n4. java.io.BufferedReader.readLine()\n5. java.util.concurrent.ExecutorService.execute()\n6. java.lang.String.charAt()\n7. java.util.regex.Pattern.matcher()\n8. java.time.LocalDate.now()\n9. java.net.HttpURLConnection.getInputStream()\n10. java.nio.file.Files.readAllLines()"
+    },
+    "127": {
+        "query": "Java Swing: ATM_Interface Key Events Not Detected After Initializing Authentification Class",
+        "GroundTruth": [
+            "java.awt.event.ActionListener.ActionListener()"
+        ],
+        "answer": "1. java.awt.event.ActionListener\n2. javax.swing.JFrame.addKeyListener\n3. javax.swing.JTextField.getText\n4. java.util.ArrayList.size\n5. java.util.Collections.sort\n6. java.io.File.exists\n7. java.util.Scanner.hasNext\n8. java.net.HttpURLConnection.setRequestMethod\n9. java.util.regex.Pattern.compile\n10. java.sql.DriverManager.getConnection"
+    },
+    "128": {
+        "query": "Monad Map with two values in Java Functional Programming",
+        "GroundTruth": [
+            "java.util.Optional<T>.flatMap()"
+        ],
+        "answer": "1. java.util.function.Function\n2. java.util.stream.Stream.map\n3. java.util.Optional.map\n4. java.util.Map.put\n5. java.util.Map.get\n6. java.util.Objects.requireNonNull\n7. java.util.function.BiFunction.apply\n8. java.util.function.Predicate.test\n9. java.util.stream.Collectors.toMap\n10. java.util.Collections.singletonMap"
+    },
+    "129": {
+        "query": "Is Joda DateTime supported by Hibernate 6?",
+        "GroundTruth": [
+            "java.time.ZonedDateTime.of"
+        ],
+        "answer": "1. java.util.HashMap.computeIfAbsent()\n2. java.util.stream.Collectors.groupingBy()\n3. java.nio.file.Files.readAllBytes()\n4. java.util.concurrent.ExecutorService.submit()\n5. java.util.Arrays.stream()\n6. java.time.LocalDate.now()\n7. java.util.regex.Pattern.matcher()\n8. java.lang.String.format()\n9. javax.servlet.http.HttpServletRequest.getParameter()\n10. java.net.HttpURLConnection.getResponseCode()\n\nRegarding Joda DateTime and Hibernate 6, Joda DateTime is not directly supported by Hibernate 6. Instead, Hibernate 5 introduced support for the new Java Date and Time API (java.time) which is recommended for usage with Hibernate 6."
+    },
+    "130": {
+        "query": "Is it guaranteed that constraint violation is flagged at the end of transactional block?",
+        "GroundTruth": [
+            "org.springframework.data.jpa.repository.JpaRepository.saveAndFlush"
+        ],
+        "answer": "1. javax.persistence.EntityManager#flush()\n2. javax.persistence.EntityManager#persist()\n3. javax.persistence.EntityManager#merge()\n4. javax.persistence.EntityManager#remove()\n5. javax.persistence.EntityManager#createQuery()\n6. javax.persistence.Query#getResultList()\n7. javax.persistence.Query#getSingleResult()\n8. javax.persistence.criteria.CriteriaBuilder#equal()\n9. javax.persistence.criteria.CriteriaBuilder#and()\n10. javax.persistence.criteria.CriteriaBuilder#or()\n\nRegarding the question about constraint violation, it depends on the specific JPA implementation being used. In general, JPA implementations provide support for validating constraints at the end of a transactional block, but the exact behavior may vary. It is recommended to refer to the documentation of the specific JPA implementation being used for more details."
+    },
+    "131": {
+        "query": "\"ScrollView\" doesn't work in \"AlertDialog\"?",
+        "GroundTruth": [
+            "android.app.Dialog.requestWindowFeature",
+            "android.app.Dialog.setContentView"
+        ],
+        "answer": "1. `android.app.AlertDialog.setContentView()`\n2. `android.app.AlertDialog.setPositiveButton()`\n3. `android.app.AlertDialog.setNegativeButton()`\n4. `android.app.AlertDialog.setNeutralButton()`\n5. `android.app.AlertDialog.setTitle()`\n6. `android.app.AlertDialog.setMessage()`\n7. `android.app.AlertDialog.setIcon()`\n8. `android.app.AlertDialog.create()`\n9. `android.widget.ScrollView.isSmoothScrollingEnabled()`\n10. `android.widget.ScrollView.setSmoothScrollingEnabled()`"
+    },
+    "132": {
+        "query": "Will JVM optimise this mathmatical operation?",
+        "GroundTruth": [
+            "java.time.Instant.ofEpochMilli",
+            "java.time.Instant.truncatedTo",
+            "java.time.Instant.toEpochMilli"
+        ],
+        "answer": "1. java.lang.Math.pow\n2. java.lang.Math.sqrt\n3. java.util.Arrays.sort\n4. java.util.List.sort\n5. java.util.Collections.sort\n6. java.util.Collections.reverse\n7. java.util.regex.Pattern.compile\n8. java.util.regex.Matcher.find\n9. java.util.Date.toString\n10. java.util.Date.after\n\nAs for the question regarding JVM optimization, it depends on the specific operation being performed and the JVM implementation. In general, JVMs are designed to optimize code execution, including mathematical operations, but it is not guaranteed in every case. It is always best to rely on the JVM's optimization capabilities rather than making assumptions."
+    },
+    "133": {
+        "query": "\"error: cannot find symbol import com.liferay.portal.kernel.uuid.PortalUUID;\" in Liferay 7.4",
+        "GroundTruth": [
+            "java.util.UUID.generate()"
+        ],
+        "answer": "1. com.liferay.portal.kernel.uuid.PortalUUID.generate() - Generates a universally unique identifier (UUID) using the portal's UUID generator.\n2. com.liferay.portal.kernel.uuid.PortalUUIDUtil.generate() - Utility method to generate a UUID using the portal's UUID generator.\n3. com.liferay.portal.kernel.uuid.PortalUUIDUtil.fromJsSafeUUID(String uuidString) - Converts a JavaScript-safe UUID string to a UUID object.\n4. com.liferay.portal.kernel.uuid.PortalUUIDUtil.generateUUID() - Generates a UUID using the portal's UUID generator.\n5. com.liferay.portal.kernel.uuid.PortalUUIDUtil.randomUuid() - Generates a random UUID.\n6. com.liferay.portal.kernel.uuid.PortalUUIDUtil.toJsSafeUuidString(UUID uuid) - Converts a UUID object to a JavaScript-safe UUID string.\n7. com.liferay.portal.kernel.uuid.PortalUUIDUtil.toUUID(String uuidString) - Converts a UUID string to a UUID object.\n8. com.liferay.portal.kernel.uuid.PortalUUIDUtil.toUuidString(UUID uuid) - Converts a UUID object to a UUID string.\n9. com.liferay.portal.kernel.uuid.PortalUUIDUtil.uuid() - Generates a UUID using the portal's UUID generator.\n10. com.liferay.portal.kernel.uuid.PortalUUIDUtil.uuidToString(UUID uuid) - Converts a UUID object to a string."
+    },
+    "134": {
+        "query": "'EOF reached while reading' with Spring RestClient and Wiremock using JdkClientHttpRequestFactory",
+        "GroundTruth": [
+            "java.net.http.HttpClient.newBuilder"
+        ],
+        "answer": "Here are 10 Java API methods that you can use to handle 'EOF reached while reading' error with Spring RestClient and Wiremock using JdkClientHttpRequestFactory:\n\n1. org.springframework.http.client.AbstractClientHttpRequest.execute() - Executes the request and returns the response.\n2. org.springframework.web.client.ResponseErrorHandler.handleError() - Handles the error response received from the server.\n3. org.springframework.http.client.ClientHttpResponse.getBody() - Retrieves the response body.\n4. org.springframework.http.HttpStatus.value() - Returns the numerical value of the HTTP status code.\n5. org.springframework.web.client.HttpStatusCodeException.getResponseBodyAsString() - Returns the error response body as a string.\n6. org.springframework.web.client.DefaultResponseErrorHandler.handleError() - Handles the error response and throws an exception.\n7. org.springframework.http.HttpHeaders.getContentLength() - Returns the content length of the response.\n8. org.springframework.web.client.RestTemplate.setRequestFactory() - Sets the request factory for the RestTemplate.\n9. org.springframework.http.client.AbstractClientHttpRequestFactory.createRequest() - Creates a new request instance.\n10. org.springframework.http.HttpHeaders.setContentLength() - Sets the content length of the request.\n\nThese API methods can be used to troubleshoot and handle 'EOF reached while reading' errors when using Spring RestClient with Wiremock and JdkClientHttpRequestFactory."
+    },
+    "135": {
+        "query": "Given java enum class, find enum by value",
+        "GroundTruth": [
+            "java.util.EnumSet<E>.allOf()"
+        ],
+        "answer": "1. `java.lang.Enum.valueOf(Class<T>, String)`\n2. `java.lang.Enum.values()`\n3. `java.util.stream.Stream.of(T...)`\n4. `java.util.stream.Stream.filter(Predicate<? super T>)`\n5. `java.util.stream.Stream.findFirst()`\n6. `java.util.Optional.orElse(T)`\n7. `java.util.Map.entrySet()`\n8. `java.util.Set.contains(Object)`\n9. `java.util.Collection.stream()`\n10. `java.util.function.Predicate.test(T)`"
+    },
+    "136": {
+        "query": "ISO-8601 week data representation for basic temporal operations",
+        "GroundTruth": [
+            "org.threeten.extra.YearWeek.parse",
+            "org.threeten.extra.YearWeek.isBefore",
+            "org.threeten.extra.YearWeek.isAfter",
+            "java.time.temporal.ChronoUnit.WEEKS",
+            "java.time.temporal.ChronoUnit.between",
+            "org.threeten.extra.YearWeek.until"
+        ],
+        "answer": "1. java.time.temporal.WeekFields.ISO\n2. java.time.temporal.TemporalQueries.isoWeekOfWeekBasedYear()\n3. java.time.LocalDate#get(java.time.temporal.TemporalField)\n4. java.time.LocalDate#with(java.time.temporal.TemporalField, long)\n5. java.time.LocalDate#with(java.time.temporal.TemporalAdjuster)\n6. java.time.LocalDate#query(java.time.temporal.TemporalQuery)\n7. java.time.YearWeek#getWeek()\n8. java.time.YearWeek#atDay(int)\n9. java.time.YearWeek#plusWeeks(long)\n10. java.time.YearWeek#minusWeeks(long)"
+    },
+    "137": {
+        "query": "Copy file in share point at a particular location using latest graph api and java",
+        "GroundTruth": [
+            "com.microsoft.graph.models.Drive.getId",
+            "com.microsoft.graph.requests.GraphServiceClient.Builder",
+            "com.microsoft.graph.requests.DriveRequestBuilder.byDriveId",
+            "com.microsoft.graph.requests.DriveItemCollectionRequestBuilder.byDriveItemId",
+            "com.microsoft.graph.requests.DriveItemContentRequestBuilder.content().put"
+        ],
+        "answer": "Here are 10 Java API methods that can be used to copy a file in SharePoint at a particular location using the latest Graph API:\n\n1. `com.microsoft.graph.models.extensions.DriveItem`\n2. `com.microsoft.graph.models.extensions.DriveItemUploadableProperties`\n3. `com.microsoft.graph.requests.extensions.DriveItemRequestBuilder`\n4. `com.microsoft.graph.requests.extensions.DriveItemContentRequestBuilder`\n5. `com.microsoft.graph.requests.extensions.DriveItemCopyRequestBuilder`\n6. `com.microsoft.graph.models.extensions.ItemReference`\n7. `com.microsoft.graph.models.extensions.DriveItemCopyBody`\n8. `com.microsoft.graph.models.extensions.UploadSession`\n9. `com.microsoft.graph.models.extensions.UploadSessionRange`\n10. `com.microsoft.graph.requests.extensions.UploadSessionRequestBuilder`\n\nPlease note that the specific usage of these methods will depend on the authentication and request setup of your Java application with the Graph API."
+    },
+    "138": {
+        "query": "Execute Date arithmetic without daylight saving adjustment",
+        "GroundTruth": [
+            "java.time.LocalDateTime.parse",
+            "java.time.LocalDateTime.plusDays",
+            "java.time.LocalDateTime.atZone",
+            "java.time.ZoneId.of",
+            "java.time.ZonedDateTime.of"
+        ],
+        "answer": "1. java.time.LocalDate.plusDays(long daysToAdd)\n2. java.time.LocalDate.minusDays(long daysToSubtract)\n3. java.time.LocalDate.plusWeeks(long weeksToAdd)\n4. java.time.LocalDate.minusWeeks(long weeksToSubtract)\n5. java.time.LocalDateTime.plusHours(long hoursToAdd)\n6. java.time.LocalDateTime.minusHours(long hoursToSubtract)\n7. java.time.LocalDateTime.plusMinutes(long minutesToAdd)\n8. java.time.LocalDateTime.minusMinutes(long minutesToSubtract)\n9. java.time.LocalDateTime.plusSeconds(long secondsToAdd)\n10. java.time.LocalDateTime.minusSeconds(long secondsToSubtract)"
+    },
+    "139": {
+        "query": "jdbcTemplate.batchUpdate not aplicable error",
+        "GroundTruth": [
+            "org.springframework.jdbc.core.JdbcTemplate.batchUpdate(String sql, BatchPreparedStatementSetter pss)"
+        ],
+        "answer": "1. org.springframework.jdbc.core.JdbcTemplate.batchUpdate\n2. java.util.List.add\n3. java.util.ArrayList.addAll\n4. org.springframework.jdbc.core.JdbcTemplate.update\n5. java.sql.PreparedStatement.executeBatch\n6. org.springframework.jdbc.core.JdbcTemplate.execute\n7. java.sql.Statement.executeBatch\n8. java.sql.Connection.commit\n9. org.springframework.jdbc.core.JdbcTemplate.executeBatch\n10. org.springframework.jdbc.core.JdbcTemplate.batchUpdate"
+    },
+    "140": {
+        "query": "How to know DriverManagerDataSource has a connection pool",
+        "GroundTruth": [
+            "org.springframework.jdbc.datasource.DriverManagerDataSource.DriverManagerDataSource()"
+        ],
+        "answer": "1. javax.sql.DataSource.getConnection()\n2. org.springframework.jdbc.datasource.DriverManagerDataSource.getConnection()\n3. javax.sql.Connection.isValid()\n4. org.springframework.jdbc.datasource.AbstractDataSource.getConnection()\n5. javax.sql.DataSource.getConnection(String, String)\n6. org.springframework.jdbc.datasource.DriverManagerDataSource.isConnectionErrorCodesSupported()\n7. org.springframework.jdbc.datasource.AbstractDataSource.isWrapperFor(Class<?>)\n8. javax.sql.DataSource.unwrap(Class<T>)\n9. org.springframework.jdbc.datasource.DriverManagerDataSource.isConnectionErrorCodesSupported()\n10. org.springframework.jdbc.datasource.AbstractDataSource.unwrap(Class<T>)\n\nTo check if DriverManagerDataSource has a connection pool, you can refer to the following methods: \n\n- org.springframework.jdbc.datasource.AbstractDataSource.isWrapperFor(Class<?>): Checks if the driver implementation can be unwrapped as a connection pool.\n- javax.sql.DataSource.unwrap(Class<T>): Attempts to unwrap the DataSource as a connection pool.\n- org.springframework.jdbc.datasource.DriverManagerDataSource.isConnectionErrorCodesSupported(): Returns true if connection error codes are supported, which indicates the presence of a connection pool."
+    },
+    "141": {
+        "query": "SolrJ deleteById does not deletes data in Solr",
+        "GroundTruth": [
+            "org.apache.solr.client.solrj.SolrRequest.commitWithin"
+        ],
+        "answer": "1. org.apache.solr.client.solrj.SolrClient.deleteById\n2. java.util.ArrayList.clear\n3. java.lang.String.isEmpty\n4. java.util.Collections.sort\n5. java.util.Map.containsKey\n6. java.util.concurrent.TimeUnit.sleep\n7. java.io.BufferedReader.readLine\n8. java.nio.file.Files.delete\n9. java.util.regex.Pattern.matcher\n10. java.net.HttpURLConnection.setRequestMethod"
+    },
+    "142": {
+        "query": "JavaFX SplitPane Divider hover color css",
+        "GroundTruth": [
+            "javafx.css.PseudoClass.getPseudoClass",
+            "javafx.scene.control.SplitPane.addEventFilter",
+            "javafx.scene.control.SplitPane.getItems"
+        ],
+        "answer": "1. javafx.scene.control.SplitPane.getDividers()\n2. javafx.scene.control.SplitPane.setDividerPositions(double...)\n3. javafx.scene.control.SplitPane.getDividers().get(int)\n4. javafx.scene.control.SplitPane.getOrientation()\n5. javafx.scene.control.SplitPane.setOrientation(javafx.geometry.Orientation)\n6. javafx.scene.control.SplitPane.getStyleClass()\n7. javafx.scene.control.SplitPane.getStyle()\n8. javafx.scene.control.SplitPane.lookupAll(String)\n9. javafx.scene.control.SplitPane.lookup(String)\n10. javafx.scene.control.SplitPane.getCursor()"
+    },
+    "143": {
+        "query": "Deserialize JSON into record with generic type",
+        "GroundTruth": [
+            "com.fasterxml.jackson.databind.ObjectMapper.readValue",
+            "com.fasterxml.jackson.core.type.TypeReference.__init__"
+        ],
+        "answer": "1. Gson.fromJson(Type typeOfT, Reader reader) - com.google.gson.Gson\n2. ObjectMapper.readValue(Reader reader, JavaType valueType) - com.fasterxml.jackson.databind.ObjectMapper\n3. Jsonb.fromJson(Reader reader, Type resultType) - javax.json.bind.Jsonb\n4. JsonParser.parse(String json, JsonBuilderFactory factory) - javax.json.stream.JsonParser\n5. ObjectMapper.readValue(InputStream src, JavaType valueType) - com.fasterxml.jackson.databind.ObjectMapper\n6. JSONParser.parse(Reader in, ContainerFactory containerFactory) - org.json.simple.parser.JSONParser\n7. Gson.fromJson(String json, Type typeOfT) - com.google.gson.Gson\n8. Json.createReader(Reader reader) - javax.json.Json\n9. Jsonb.fromJson(Reader reader, Type resultType) - javax.json.bind.Jsonb\n10. new ObjectMapper().readerFor(type).readValue(json) - com.fasterxml.jackson.databind.ObjectMapper"
+    },
+    "144": {
+        "query": "Convert a Map<T, Value> to a List<T> based on parameter of the object and value",
+        "GroundTruth": [
+            "java.util.stream.Collectors.groupingBy",
+            "java.util.stream.Collectors.collectingAndThen",
+            "java.util.stream.Collectors.maxBy",
+            "java.util.Optional.get",
+            "java.util.stream.Collectors.toList",
+            "java.util.stream.Stream.map",
+            "java.util.Map.Entry.getKey"
+        ],
+        "answer": "1. java.util.Map.entrySet() - Returns a Set view of the mappings contained in this map.\n2. java.util.Map.keySet() - Returns a Set view of the keys contained in this map.\n3. java.util.Map.values() - Returns a Collection view of the values contained in this map.\n4. java.util.List.addAll(Collection<? extends T> c) - Appends all of the elements in the specified collection to the end of this list.\n5. java.util.List.removeAll(Collection<?> c) - Removes from this list all of its elements that are contained in the specified collection.\n6. java.util.List.removeIf(Predicate<? super T> filter) - Removes all of the elements of this list that satisfy the given predicate.\n7. java.util.List.stream() - Returns a sequential Stream with this collection as its source.\n8. java.util.stream.Stream.filter(Predicate<? super T> predicate) - Returns a stream consisting of the elements of this stream that match the given predicate.\n9. java.util.stream.Stream.map(Function<? super T,? extends R> mapper) - Returns a stream consisting of the results of applying the given function to the elements of this stream.\n10. java.util.stream.Collectors.toList() - Returns a Collector that accumulates the input elements into a new List."
+    },
+    "145": {
+        "query": "Converting arrays to linked lists en masse",
+        "GroundTruth": [
+            "java.util.LinkedList.LinkedList",
+            "java.util.List.of"
+        ],
+        "answer": "1. java.util.Arrays.asList()\n2. java.util.LinkedList.addAll()\n3. java.util.LinkedList.addAll(int index, Collection c)\n4. java.util.LinkedList.addAll(Collection c)\n5. java.util.LinkedList.addFirst(Object e)\n6. java.util.LinkedList.addLast(Object e)\n7. java.util.LinkedList.addAllFirst(Collection c)\n8. java.util.LinkedList.addAllLast(Collection c)\n9. java.util.LinkedList.offerFirst(Object e)\n10. java.util.LinkedList.offerLast(Object e)"
+    },
+    "146": {
+        "query": "Count half hours since midnight Europe/London",
+        "GroundTruth": [
+            "java.time.OffsetDateTime.atZoneSameInstant(java.time.ZoneId)",
+            "java.time.ZonedDateTime.truncatedTo(java.time.temporal.TemporalUnit)",
+            "java.time.temporal.ChronoUnit.DAYS"
+        ],
+        "answer": "1. java.time.LocalTime.now()\n2. java.time.ZoneId.of(\"Europe/London\")\n3. java.time.ZonedDateTime.now(ZoneId.of(\"Europe/London\"))\n4. java.time.Duration.between(start, end)\n5. java.time.temporal.ChronoUnit.HOURS.between(start, end)\n6. java.time.temporal.ChronoUnit.MINUTES.between(start, end)\n7. java.time.temporal.ChronoUnit.SECONDS.between(start, end)\n8. java.time.temporal.ChronoUnit.HALF_DAYS.between(start, end)\n9. java.time.temporal.ChronoUnit.DAYS.between(start, end)\n10. java.time.temporal.ChronoUnit.MILLIS.between(start, end)"
+    },
+    "147": {
+        "query": "Fully-qualified class name of links while parsing Javadoc",
+        "GroundTruth": [
+            "com.sun.source.util.DocTrees.instance",
+            "com.sun.source.util.Trees.instance",
+            "com.sun.source.util.TreePath.getCompilationUnit",
+            "com.sun.source.doctree.DocCommentTree.accept",
+            "com.sun.source.doctree.LinkTree.getReference",
+            "com.sun.source.util.SimpleDocTreeVisitor.visitLink",
+            "com.sun.source.util.TreeScanner.scan",
+            "com.sun.source.tree.ImportTree.getQualifiedIdentifier",
+            "java.lang.String.substring",
+            "java.lang.String.lastIndexOf"
+        ],
+        "answer": "1. java.net.URL#getHost()\n2. java.net.URL#getPath()\n3. java.net.URL#getProtocol()\n4. java.net.URL#getQuery()\n5. java.util.Calendar#getTime()\n6. java.util.Calendar#getTimeZone()\n7. java.util.Calendar#getTimeInMillis()\n8. java.util.List#add(E)\n9. java.util.List#remove(int)\n10. java.util.List#size()"
+    },
+    "148": {
+        "query": "How to populate all elements of a declared variable with the value of 1. In Java",
+        "GroundTruth": [
+            "java.util.Arrays.fill()"
+        ],
+        "answer": "1. `java.util.Arrays.fill(int[] a, int val)`\n2. `java.util.Arrays.fill(long[] a, long val)`\n3. `java.util.Arrays.fill(double[] a, double val)`\n4. `java.util.Arrays.fill(boolean[] a, boolean val)`\n5. `java.util.Arrays.fill(char[] a, char val)`\n6. `java.util.Arrays.fill(byte[] a, byte val)`\n7. `java.util.Arrays.fill(short[] a, short val)`\n8. `java.util.Arrays.fill(float[] a, float val)`\n9. `java.util.Arrays.fill(Object[] a, Object val)`\n10. `java.util.Collections.fill(List<? super T> list, T obj)`"
+    },
+    "149": {
+        "query": "java List with all combinations of 8 booleans",
+        "GroundTruth": [
+            "java.util.ArrayList.ArrayList()",
+            "java.util.List.of",
+            "java.util.List.isEmpty",
+            "java.util.ArrayList.add",
+            "java.util.List.size",
+            "java.util.List.get"
+        ],
+        "answer": "1. java.util.Collections.nCopies - creates a list with specified elements repeated a given number of times.\n2. java.util.Arrays.asList - returns a fixed-size list backed by an array.\n3. java.util.Collections.rotate - rotates the elements in a list by a specified distance.\n4. java.util.Collections.shuffle - randomly shuffles the elements in a list.\n5. java.util.Collections.sort - sorts the elements in a list in ascending order.\n6. java.util.Collections.reverse - reverses the order of the elements in a list.\n7. java.util.List.contains - checks if a list contains a specific element.\n8. java.util.List.get - returns the element at a specified index in a list.\n9. java.util.List.remove - removes the first occurrence of a specified element from a list.\n10. java.util.List.size - returns the number of elements in a list."
+    },
+    "150": {
+        "query": "Find smallest palindrome for given input string",
+        "GroundTruth": [
+            "java.lang.StringBuilder.StringBuilder()",
+            "java.lang.StringBuilder.append(java.lang.String)",
+            "java.lang.StringBuilder.reverse()",
+            "java.lang.StringBuilder.toString()",
+            "java.lang.String.length()",
+            "java.lang.String.charAt(int)"
+        ],
+        "answer": "1. java.lang.StringBuilder.reverse() - Reverses the characters in a StringBuilder object.\n2. java.lang.String.replaceAll() - Replaces all occurrences of a specified string with another string.\n3. java.util.regex.Pattern.compile() - Compiles the given regular expression into a pattern.\n4. java.util.regex.Matcher.matches() - Attempts to match the entire input sequence against the pattern.\n5. java.lang.String.toCharArray() - Converts the string to a new character array.\n6. java.lang.Character.isLetterOrDigit() - Determines whether a specified character is a letter or digit.\n7. java.util.ArrayList.add() - Appends the specified element to the end of an ArrayList.\n8. java.util.Collections.min() - Returns the minimum element from a collection.\n9. java.lang.String.equals() - Compares two strings for equality.\n10. java.lang.String.toLowerCase() - Converts the string to lowercase."
+    },
+    "151": {
+        "query": "cancel button without any action method throws and exception",
+        "GroundTruth": [
+            "org.apache.struts.actions.DispatchAction.DispatchAction()"
+        ],
+        "answer": "1. javax.swing.JButton#doClick\n2. java.awt.event.ActionListener#actionPerformed\n3. java.awt.Component#setEnabled\n4. java.awt.event.ActionEvent#consume\n5. java.util.concurrent.ExecutorService#shutdownNow\n6. java.lang.Thread#interrupt\n7. javax.swing.SwingUtilities#invokeLater\n8. java.io.OutputStream#flush\n9. java.util.Iterator#remove\n10. java.nio.channels.AsynchronousChannelGroup#shutdownNow"
+    },
+    "152": {
+        "query": "Grouping by multiple fields and counting using in Java 8",
+        "GroundTruth": [
+            "java.util.function.Function.identity()",
+            "java.util.HashMap.HashMap()"
+        ],
+        "answer": "1. java.util.stream.Collectors.groupingBy(Function, Collector)\n2. java.util.stream.Collectors.counting()\n3. java.util.stream.Collectors.collectingAndThen(Collector, Function)\n4. java.util.stream.Collectors.groupingByConcurrent(Function, Collector)\n5. java.util.stream.Collectors.counting()\n6. java.util.stream.Collectors.summarizingInt(ToIntFunction)\n7. java.util.stream.Collectors.toMap(Function, Function)\n8. java.util.stream.Collectors.toSet()\n9. java.util.stream.Collectors.toList()\n10. java.util.stream.Collectors.joining()"
+    },
+    "153": {
+        "query": "JUnit - How to mock local variable object method call",
+        "GroundTruth": [
+            "org.mockito.Mockito.mock",
+            "org.mockito.Mockito.when",
+            "org.mockito.Mockito.doReturn",
+            "org.mockito.Mockito.spy",
+            "org.junit.jupiter.api.Assertions.assertThrows"
+        ],
+        "answer": "1. java.util.HashMap.put()\n2. java.util.ArrayList.add()\n3. java.util.Collections.sort()\n4. java.io.FileReader.read()\n5. java.net.URL.openConnection()\n6. java.lang.String.contains()\n7. java.time.LocalDate.now()\n8. javax.swing.JFrame.setVisible()\n9. java.nio.file.Files.write()\n10. java.util.regex.Pattern.matcher()"
+    },
+    "154": {
+        "query": "Changing the internal size of the scroll Pane after reducing the scale of the canvas",
+        "GroundTruth": [
+            "javafx.scene.control.ScrollPane.setContent",
+            "javafx.scene.Group.Group",
+            "javafx.scene.transform.Scale.Scale",
+            "javafx.scene.Node.getTransforms"
+        ],
+        "answer": "1. `javax.swing.JScrollPane.getViewport()` - Returns the viewport object of the scroll pane.\n2. `javax.swing.JViewport.setView()` - Sets the view to be displayed in the viewport.\n3. `java.awt.Dimension.setSize()` - Sets the size of the dimension object.\n4. `java.awt.Dimension.getHeight()` - Returns the height of the dimension object.\n5. `java.awt.Dimension.getWidth()` - Returns the width of the dimension object.\n6. `javax.swing.JScrollBar.getModel()` - Returns the model of the scroll bar.\n7. `javax.swing.BoundedRangeModel.setMaximum()` - Sets the maximum value of the bounded range model.\n8. `javax.swing.JScrollBar.setMaximum()` - Sets the maximum value of the scroll bar.\n9. `javax.swing.JScrollBar.setValue()` - Sets the current value of the scroll bar.\n10. `javax.swing.JComponent.revalidate()` - Invalidates the component hierarchy and schedules a layout update."
+    },
+    "155": {
+        "query": "How to group a list by multiple fields in Java?",
+        "GroundTruth": [
+            "java.util.stream.Collectors.groupingBy"
+        ],
+        "answer": "To group a list by multiple fields in Java, you can use the following Java API methods:\n\n1. java.util.stream.Collectors.groupingBy\n2. java.util.stream.Collectors.toMap\n3. java.util.stream.Collectors.mapping\n4. java.util.stream.Collectors.toList\n5. java.util.stream.Collectors.toSet\n6. java.util.stream.Collectors.toCollection\n7. java.util.stream.Collectors.counting\n8. java.util.stream.Collectors.summingInt\n9. java.util.stream.Collectors.summingLong\n10. java.util.stream.Collectors.summingDouble"
+    },
+    "156": {
+        "query": "Does neo4j java driver rollback transactions automatically when an error occurs?",
+        "GroundTruth": [
+            "org.neo4j.driver.Transaction.isOpen()",
+            "org.neo4j.driver.Transaction.close()",
+            "org.neo4j.driver.Session.beginTransaction()"
+        ],
+        "answer": "1. java.util.HashMap.clear()\n2. java.util.ArrayList.contains(Object)\n3. java.util.Collections.sort(List<T>, Comparator<? super T>)\n4. java.lang.String.toUpperCase()\n5. java.time.LocalDate.parse(CharSequence)\n6. java.nio.file.Files.readAllLines(Path)\n7. java.util.Random.nextInt(int)\n8. java.util.stream.Collectors.groupingBy(Function)\n9. javax.swing.JFrame.setDefaultCloseOperation(int)\n10. java.net.HttpURLConnection.getResponseCode()\n\nRegarding the question: Yes, the Neo4j Java driver does automatically rollback transactions when an error occurs."
+    },
+    "157": {
+        "query": "Character::IsEmoji not working for Characters with numbers in them?",
+        "GroundTruth": [
+            "java.lang.Character.isEmojiPresentation(int codePoint)"
+        ],
+        "answer": "1. `java.lang.Character::isLetterOrDigit`\n2. `java.lang.Character::isJavaIdentifierStart`\n3. `java.lang.Character::isDigit`\n4. `java.lang.String::equalsIgnoreCase`\n5. `java.lang.String::contains`\n6. `java.lang.String::join`\n7. `java.lang.String::format`\n8. `java.util.Arrays::sort`\n9. `java.util.Collections::reverse`\n10. `java.util.HashMap::containsKey`"
+    },
+    "158": {
+        "query": "KeyEvent in java does not work for alphabets or numerics but works fine for control, alt,up and down.but was not working for alphabets or numbers",
+        "GroundTruth": [
+            "javax.swing.text.Document.addUndoableEditListener",
+            "javax.swing.undo.UndoManager.UndoManager()",
+            "javax.swing.JScrollPane.JScrollPane()",
+            "javax.swing.JTextArea.getInputMap",
+            "javax.swing.InputMap.put",
+            "javax.swing.KeyStroke.getKeyStroke",
+            "javax.swing.ActionMap.put",
+            "javax.swing.AbstractAction.AbstractAction()",
+            "javax.swing.undo.UndoManager.canUndo",
+            "javax.swing.undo.UndoManager.undo",
+            "javax.swing.undo.UndoManager.canRedo",
+            "javax.swing.undo.UndoManager.redo"
+        ],
+        "answer": "1. java.awt.event.KeyEvent.getKeyChar()\n2. java.awt.event.KeyEvent.getKeyCode()\n3. java.awt.event.KeyEvent.getKeyLocation()\n4. java.awt.event.KeyEvent.isActionKey()\n5. java.awt.event.KeyEvent.isAltDown()\n6. java.awt.event.KeyEvent.isControlDown()\n7. java.awt.event.KeyEvent.isMetaDown()\n8. java.awt.event.KeyEvent.isShiftDown()\n9. java.awt.event.KeyEvent.paramString()\n10. java.awt.event.KeyEvent.setSource()"
+    },
+    "159": {
+        "query": "Java regular expression for masked alphanumeric codes",
+        "GroundTruth": [
+            "java.util.regex.Matcher.compile",
+            "java.util.regex.Pattern.matcher",
+            "java.util.regex.Matcher.find",
+            "java.util.regex.Matcher.group",
+            "java.lang.StringBuffer.StringBuffer()",
+            "java.util.regex.Matcher.appendReplacement",
+            "java.util.regex.Matcher.appendTail",
+            "java.lang.StringBuffer.toString",
+            "java.util.Collections.nCopies",
+            "java.lang.String.join"
+        ],
+        "answer": "1. java.util.regex.Pattern.compile()\n2. java.util.regex.Matcher.matches()\n3. java.util.regex.Matcher.find()\n4. java.util.regex.Matcher.group()\n5. java.util.regex.Matcher.replaceAll()\n6. java.util.regex.Pattern.matcher()\n7. java.lang.String.matches()\n8. java.lang.String.replaceAll()\n9. java.lang.String.split()\n10. java.lang.String.matches()"
+    },
+    "160": {
+        "query": "JavaFX bug, cannot set any event to TableColumn",
+        "GroundTruth": [
+            "javafx.scene.control.TableColumn.DEFAULT_CELL_FACTORY.call",
+            "javafx.beans.property.Property.bind",
+            "javafx.scene.control.TableColumn.widthProperty",
+            "javafx.scene.control.Label.<init>",
+            "javafx.scene.control.Label.prefWidthProperty",
+            "javafx.scene.control.Label.setOnMouseEntered"
+        ],
+        "answer": "1. javafx.scene.control.TableColumn.setOnEditCommit()\n2. javafx.scene.control.TableColumn.setOnEditStart()\n3. javafx.scene.control.TableColumn.setOnEditCancel()\n4. javafx.scene.control.TableColumn.setOnEditCommitProperty()\n5. javafx.scene.control.TableColumn.setCellFactory()\n6. javafx.scene.control.TableColumn.setCellValueFactory()\n7. javafx.scene.control.TableColumn.setGraphic()\n8. javafx.scene.control.TableColumn.setStyle()\n9. javafx.scene.control.TableColumn.setEditable()\n10. javafx.scene.control.TableColumn.setReorderable()"
+    },
+    "161": {
+        "query": "Java Stream, Need to update list of list objects",
+        "GroundTruth": [
+            "java.util.List.stream",
+            "java.util.stream.Stream.filter",
+            "java.util.stream.Stream.flatMap",
+            "java.util.stream.Stream.forEach"
+        ],
+        "answer": "1. `java.util.stream.Stream.collect`\n2. `java.util.stream.Stream.flatMap`\n3. `java.util.stream.Stream.map`\n4. `java.util.stream.Stream.filter`\n5. `java.util.stream.Stream.reduce`\n6. `java.util.stream.Stream.sorted`\n7. `java.util.stream.Stream.distinct`\n8. `java.util.List.replaceAll`\n9. `java.util.List.sort`\n10. `java.util.List.removeAll`"
+    },
+    "162": {
+        "query": "Unexpected result calling collect method on a Java Stream",
+        "GroundTruth": [
+            "java.util.List.stream",
+            "java.util.stream.Collectors.collect",
+            "java.util.concurrent.atomic.AtomicInteger.AtomicInteger()"
+        ],
+        "answer": "1. java.util.stream.Collectors.collect()\n2. java.util.stream.Collectors.toList()\n3. java.util.stream.Collectors.toSet()\n4. java.util.stream.Collectors.toMap()\n5. java.util.stream.Collectors.groupingBy()\n6. java.util.stream.Collectors.joining()\n7. java.util.stream.Collectors.summarizingInt()\n8. java.util.stream.Collectors.minBy()\n9. java.util.stream.Collectors.maxBy()\n10. java.util.stream.Collectors.partitioningBy()"
+    },
+    "163": {
+        "query": "JavaFX resize ImageView in center of BorderPane",
+        "GroundTruth": [
+            "javafx.beans.property.ObjectProperty.addListener",
+            "javafx.beans.value.ChangeListener.changed",
+            "javafx.scene.layout.Region.layoutChildren",
+            "javafx.scene.layout.Region.layoutInArea",
+            "javafx.scene.layout.Region.getHeight",
+            "javafx.scene.layout.Region.getWidth",
+            "javafx.scene.image.ImageView.setFitWidth",
+            "javafx.scene.image.ImageView.setFitHeight",
+            "javafx.scene.layout.Region.getChildren.add",
+            "javafx.scene.layout.Region.getChildren.remove",
+            "javafx.beans.property.SimpleObjectProperty.SimpleObjectProperty()"
+        ],
+        "answer": "1. javafx.scene.layout.BorderPane.setCenter(Node node)\n2. javafx.scene.layout.BorderPane.setTop(Node node)\n3. javafx.scene.layout.BorderPane.setRight(Node node)\n4. javafx.scene.layout.BorderPane.setBottom(Node node)\n5. javafx.scene.layout.BorderPane.setLeft(Node node)\n6. javafx.scene.layout.BorderPane.getWidth()\n7. javafx.scene.layout.BorderPane.getHeight()\n8. javafx.scene.image.ImageView.setFitWidth(double width)\n9. javafx.scene.image.ImageView.setFitHeight(double height)\n10. javafx.scene.image.ImageView.setPreserveRatio(boolean preserveRatio)"
+    },
+    "164": {
+        "query": "Replace com.sun.jndi.dns.DnsContextFactory Wildfly23 JDK17",
+        "GroundTruth": [
+            "javax.naming.spi.NamingManager.getURLContext"
+        ],
+        "answer": "1. Replace `com.sun.jndi.dns.DnsContextFactory` with `java.naming.spi.InitialContextFactoryBuilder` in Wildfly 23 and JDK 17.\n2. Replace `com.sun.jndi.dns.DnsContext` with `javax.naming.directory.DirContext` in Wildfly 23 and JDK 17.\n3. Replace `com.sun.jndi.ldap.LdapCtxFactory` with `java.naming.spi.InitialContextFactory` in Wildfly 23 and JDK 17.\n4. Replace `com.sun.jndi.ldap.LdapContext` with `javax.naming.directory.DirContext` in Wildfly 23 and JDK 17.\n5. Replace `com.sun.jndi.fscontext.RefFSContextFactory` with `java.naming.spi.InitialContextFactory` in Wildfly 23 and JDK 17.\n6. Replace `com.sun.jndi.fscontext.RefFSContext` with `javax.naming.directory.DirContext` in Wildfly 23 and JDK 17.\n7. Replace `com.sun.jndi.rmi.registry.RegistryContextFactory` with `java.rmi.server.RMIClientSocketFactory` in Wildfly 23 and JDK 17.\n8. Replace `com.sun.jndi.rmi.registry.RegistryContext` with `java.rmi.registry.Registry` in Wildfly 23 and JDK 17.\n9. Replace `com.sun.jndi.url.iiop.iiopURLContextFactory` with `com.sun.jndi.cosnaming.CNCtxFactory` in Wildfly 23 and JDK 17.\n10. Replace `com.sun.jndi.url.iiop.iiopURLContext` with `org.omg.CORBA.Context` in Wildfly 23 and JDK 17."
+    },
+    "165": {
+        "query": "How to print a value by comparing 2 fields inside JSON - RestAssured",
+        "GroundTruth": [
+            "com.google.gson.Gson.fromJson",
+            "com.google.gson.JsonArray.size",
+            "com.google.gson.JsonArray.get",
+            "com.google.gson.JsonObject.getAsJsonObject",
+            "com.google.gson.JsonObject.getAsString"
+        ],
+        "answer": "Sure! Here are 10 Java API methods that you might find useful in the context of RestAssured for working with JSON:\n\n1. `JsonPath.get(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n2. `JsonPath.getString(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n3. `JsonPath.getList(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n4. `JsonPath.getInt(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n5. `JsonPath.getFloat(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n6. `JsonPath.getMap(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n7. `JsonPath.getString(String path, String defaultValue)`\n   - Path: io.restassured.path.json.JsonPath\n\n8. `JsonPath.getBoolean(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n9. `JsonPath.getDouble(String path)`\n   - Path: io.restassured.path.json.JsonPath\n\n10. `JsonPath.getList(String path, String... args)`\n    - Path: io.restassured.path.json.JsonPath\n\nTo print a value by comparing two fields inside a JSON using RestAssured, you can use the above JsonPath methods to extract the values of the fields you want to compare and then print them using standard Java output methods like System.out.println()."
+    },
+    "166": {
+        "query": "HBox doesn't fill parent GridPane when rotated by 90 degrees",
+        "GroundTruth": [
+            "javafx.scene.Group.Group()"
+        ],
+        "answer": "1. javafx.scene.layout.HBox.setFillWidth()\n2. javafx.scene.layout.GridPane.setColumnIndex()\n3. javafx.scene.layout.GridPane.setRowIndex()\n4. javafx.scene.layout.GridPane.setColumnSpan()\n5. javafx.scene.layout.GridPane.setRowSpan()\n6. javafx.scene.layout.GridPane.add()\n7. javafx.scene.layout.GridPane.setConstraints()\n8. javafx.scene.layout.GridPane.getRowIndex()\n9. javafx.scene.layout.GridPane.getColumnIndex()\n10. javafx.scene.layout.GridPane.getRowSpan()"
+    },
+    "167": {
+        "query": "How to turn a optional of an string array into a optional of a string?",
+        "GroundTruth": [
+            "java.util.Optional.map(Function<? super T, ? extends U> mapper)"
+        ],
+        "answer": "To turn an `Optional<String[]>` into an `Optional<String>`, you can use the `flatMap` method of the `Optional` class along with the `Stream` API. Here is an example:\n\n```java\nimport java.util.Optional;\nimport java.util.stream.Stream;\n\npublic class Example {\n    public static void main(String[] args) {\n        Optional<String[]> optionalArray = Optional.of(new String[]{\"Hello\", \"World\"});\n\n        Optional<String> optionalString = optionalArray.flatMap(array -> Stream.of(array).findFirst());\n        System.out.println(optionalString.orElse(\"Default Value\")); // Output: \"Hello\"\n    }\n}\n```\n\nIn this example, the `flatMap` method is used to transform the `Optional<String[]>` into a `Stream<String>`. Then, the `findFirst` method is used to obtain the first element of the stream as an `Optional<String>`. Finally, the `orElse` method is used to get the value if it exists or provide a default value otherwise."
+    },
+    "168": {
+        "query": "How to get all tables from .accdb file and parse it to return in Java Spring Boot MVC",
+        "GroundTruth": [
+            "java.sql.DriverManager.getConnection",
+            "java.sql.Connection.getMetaData",
+            "java.sql.DatabaseMetaData.getTables",
+            "java.sql.Statement.executeQuery",
+            "java.sql.Statement.executeQuery",
+            "java.sql.ResultSet.next",
+            "java.sql.ResultSetMetaData.getColumnCount",
+            "java.sql.ResultSetMetaData.getColumnName",
+            "java.sql.ResultSet.getObject"
+        ],
+        "answer": "1. **DriverManager.getConnection(String url, Properties info)**\n   - java.sql.DriverManager.getConnection\n   \n2. **Connection.getMetaData()**\n   - java.sql.Connection.getMetaData\n   \n3. **DatabaseMetaData.getTables(String catalog, String schemaPattern, String tableNamePattern, String[] types)**\n   - java.sql.DatabaseMetaData.getTables\n   \n4. **ResultSet.getString(int columnIndex)**\n   - java.sql.ResultSet.getString\n   \n5. **Statement.executeQuery(String sql)**\n   - java.sql.Statement.executeQuery\n   \n6. **ResultSetMetaData.getColumnCount()**\n   - java.sql.ResultSetMetaData.getColumnCount\n   \n7. **ResultSetMetaData.getColumnName(int column)**\n   - java.sql.ResultSetMetaData.getColumnName\n   \n8. **ResultSetMetaData.getColumnTypeName(int column)**\n   - java.sql.ResultSetMetaData.getColumnTypeName\n   \n9. **ResultSetMetaData.getColumnDisplaySize(int column)**\n   - java.sql.ResultSetMetaData.getColumnDisplaySize\n   \n10. **ResultSet.next()**\n    - java.sql.ResultSet.next"
+    },
+    "169": {
+        "query": "Application on using JavaFX keeps on freezing even though I'm using Concurrent methods",
+        "GroundTruth": [
+            "javafx.application.Platform.runLater(Runnable runnable)"
+        ],
+        "answer": "1. javafx.application.Platform.runLater(Runnable)\n2. javafx.concurrent.Task.run()\n3. javafx.scene.control.Alert.showAndWait()\n4. javafx.concurrent.Service.start()\n5. javafx.concurrent.Task.cancel()\n6. javafx.scene.control.ProgressIndicator.setProgress(double)\n7. javafx.scene.control.Button.disableProperty()\n8. javafx.scene.layout.AnchorPane.setTopAnchor(Node, Double)\n9. javafx.beans.property.DoubleProperty.set(double)\n10. javafx.scene.control.TableColumn.setCellValueFactory(Callback)"
+    },
+    "170": {
+        "query": "How to convert \"Tue Feb 27 2024 16:35:30 GMT+0800\" String to ZonedDateTime type",
+        "GroundTruth": [
+            "java.time.format.DateTimeFormatter.ofPattern",
+            "java.time.OffsetDateTime.parse",
+            "java.time.OffsetDateTime.toZonedDateTime",
+            "java.time.ZonedDateTime.withZoneSameInfstant",
+            "java.time.ZoneId.of"
+        ],
+        "answer": "1. java.time.format.DateTimeFormatter.parse(java.lang.CharSequence)\n2. java.time.ZonedDateTime.parse(java.lang.CharSequence, java.time.format.DateTimeFormatter)\n3. java.time.ZoneId.systemDefault()\n4. java.time.ZonedDateTime.toInstant()\n5. java.time.Instant.atZone(java.time.ZoneId)\n6. java.time.ZonedDateTime.ofInstant(java.time.Instant, java.time.ZoneId)\n7. java.time.ZonedDateTime.toLocalDateTime()\n8. java.time.ZonedDateTime.toLocalDate()\n9. java.time.ZonedDateTime.toLocalTime()\n10. java.time.ZoneOffset.of(java.lang.String)\n\nTo convert the String \"Tue Feb 27 2024 16:35:30 GMT+0800\" to ZonedDateTime type, you can use the combination of the methods mentioned above with proper formatting and time zone information."
+    },
+    "171": {
+        "query": "Compare two different java collection objects with a common attribute using java streams api",
+        "GroundTruth": [
+            "java.util.HashMap.HashMap()",
+            "java.util.HashMap.put",
+            "java.util.HashMap.get",
+            "java.util.Set.forEach"
+        ],
+        "answer": "1. java.util.Collection.stream()\n2. java.util.stream.Stream.filter()\n3. java.util.stream.Stream.collect()\n4. java.util.stream.Collectors.toList()\n5. java.util.function.Predicate.test()\n6. java.util.function.Function.apply()\n7. java.util.stream.Stream.map()\n8. java.util.Objects.equals()\n9. java.util.Comparator.comparing()\n10. java.util.stream.Collectors.groupingBy()"
+    }
+}
