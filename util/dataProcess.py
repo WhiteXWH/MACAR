@@ -99,7 +99,7 @@ class Tool:
             text = text.replace("-", ".")
         elif "->" not in text:
             text = re.sub(r'-.*', '', text)
-        text = re.sub(r'\d+\.\s+', '', text)
+        text = re.sub(r'^\s*\d+\.\s*', '', text)
         text = re.sub(r'\s+', '', text)
         text = re.sub(r':.*$', '', text)
         # text = re.sub(r'\.\s*<.*?>', '', text)
@@ -108,18 +108,25 @@ class Tool:
 
     @staticmethod
     def check_constructor(method):
-        dot_split = re.split(r"\.", method)
+        dot_split = [part for part in method.split(".") if part]
 
         if len(dot_split) < 2:
             return False
 
-        if dot_split[-1] == dot_split[-2] and dot_split[-1].isupper():
+        if dot_split[-1] in ("<init>", "__init__"):
             return True
 
-        if "init" in method:
+        if dot_split[-1] == dot_split[-2] and dot_split[-1][0].isupper():
             return True
 
         return False
+
+    @classmethod
+    def normalize_constructor(cls, method):
+        if cls.check_constructor(method):
+            dot_split = [part for part in method.split(".") if part]
+            return ".".join(dot_split[:-1] + ["<init>"])
+        return method
 
     @staticmethod
     def hit_calculate(start, end, success_rate, pos, number, hits, tmp_map):
@@ -135,60 +142,71 @@ class Tool:
 
     def evaluate_(self, ground_truth, answer):
 
-        api_set = set()
+        gt_set = set()
+        for api in ground_truth:
+            api = self.remove_unnecessary_str(api)
+            api = self.remove_parentheses_with_args(api)
+            api = self.normalize_constructor(api)
+            if api:
+                gt_set.add(api)
+
         tmp_map = np.zeros(3)
         tmp_mrr = np.zeros(3)
         success_rate = np.zeros(3)
         pos = np.zeros(3)
-        hits = 0
 
-        for api in ground_truth:
-            api = self.remove_unnecessary_str(api)
-            api = self.remove_parentheses_with_args(api)
+        if not gt_set:
+            return [success_rate, tmp_mrr, tmp_map]
 
-            for i, tmp_api in enumerate(answer):
-                hit_flag = 0
-                # split_flag = 1
-                if len(tmp_api) == 0 or not tmp_api[0].isdigit():
-                    continue
+        parsed_answers = []
+        for idx, raw_api in enumerate(answer):
+            if not raw_api:
+                continue
+            stripped = raw_api.lstrip(" \t*`")
+            match = re.match(r'^(\d+)\.', stripped)
+            if not match:
+                continue
 
-                number = int(tmp_api[0])
-                if len(tmp_api) > 1 and tmp_api[1].isdigit():
-                    number = 10
+            number = int(match.group(1))
+            if number < 1 or number > 10:
+                continue
 
-                tmp_api = self.remove_unnecessary_str(tmp_api)
-                tmp_api = self.remove_parentheses_with_args(tmp_api)
+            pred_api = self.remove_unnecessary_str(raw_api)
+            pred_api = self.remove_parentheses_with_args(pred_api)
+            pred_api = self.normalize_constructor(pred_api)
+            if not pred_api:
+                continue
 
-                if tmp_api in api_set:
-                    continue
+            parsed_answers.append((number, idx, pred_api))
 
-                if self.check_constructor(tmp_api) and self.check_constructor(api):
-                    hit_flag = 1
+        parsed_answers.sort(key=lambda x: (x[0], x[1]))
 
-                if tmp_api == api:
-                    hit_flag = 1
+        seen_preds = set()
+        matched_gt = set()
+        hits = [0, 0, 0]
 
-                # for i in range(0, len(splitList) - 1):
-                #     if splitList[i] not in tmp_api:
-                #         split_flag = 0
-                # if splitList[-1] not in tmp_api:
-                #     split_flag = 0
+        for number, _, pred_api in parsed_answers:
+            if pred_api in seen_preds:
+                continue
+            seen_preds.add(pred_api)
 
-                if hit_flag:
-                    api_set.add(api)
-                    hits += 1
-                    if number <= 3:
-                        success_rate, pos, tmp_map = self.hit_calculate(0, 3, success_rate, pos, number, hits, tmp_map)
-                    elif number <= 5:
-                        success_rate, pos, tmp_map = self.hit_calculate(1, 3, success_rate, pos, number, hits, tmp_map)
-                    else:
-                        success_rate, pos, tmp_map = self.hit_calculate(2, 3, success_rate, pos, number, hits, tmp_map)
+            if pred_api in gt_set and pred_api not in matched_gt:
+                matched_gt.add(pred_api)
+                for j, k in enumerate(self.rank):
+                    if number <= k:
+                        if pos[j] == 0:
+                            pos[j] = number
+                            success_rate[j] = 1
+                        else:
+                            pos[j] = min(pos[j], number)
+                        hits[j] += 1
+                        tmp_map[j] += hits[j] / number
 
-        tmp_map /= len(ground_truth)
+        tmp_map /= len(gt_set)
 
         for j in range(3):
             if pos[j]:
-                tmp_mrr[j] = max(tmp_mrr[j], 1 / pos[j])
+                tmp_mrr[j] = 1 / pos[j]
 
         return [success_rate, tmp_mrr, tmp_map]
 

@@ -44,9 +44,9 @@ class Agent1BasePrompt2(BaseClass):
             f'''
     As an experienced Java developer, suppose you are writing a Java program, and now you have the following programming problem: {programming_query}.
     Please recommend {self.recommend_number} Java API methods according to the programming problem, only give the full path of the API methods and no need to provide code snippets and introductions.
-    For example, given the problem: "How to validate a file path in java?", the answer should be:
-    1. java.nio.file.Path.normalize
-    2. java.nio.file.Path.resolve
+    For example, given the problem: "How to check if a Java string contains only whitespace?", the answer should be:
+    1. java.lang.String.isBlank
+    2. java.lang.String.trim
     3. etc....
     '''
 
@@ -197,24 +197,28 @@ class Agent2StructCoT(BaseClass):
 
     @staticmethod
     def get_java_code(answer):
-        if type(answer) == str:
+        if isinstance(answer, str):
             answer = answer.splitlines()
 
         record = 0
-        result = str()
-        for i in range(0, len(answer)):
-            item = answer[i]
-            if "```java" in item or "```java" in item:
+        in_fence = False
+        result = []
+        for i, item in enumerate(answer):
+            stripped = item.strip()
+            if stripped.lower().startswith("```java") or stripped == "```":
                 record = i + 1
+                in_fence = True
                 break
             elif "import" in item:
                 record = i
                 break
 
         for i in range(record, len(answer)):
-            result += answer[i] + "\n"
+            if in_fence and answer[i].strip().startswith("```"):
+                break
+            result.append(answer[i])
 
-        return result
+        return "\n".join(result) + ("\n" if result else "")
 
 
 class Agent3ExtractApiFromCode(BaseClass):
@@ -254,8 +258,8 @@ class Agent3ExtractApiFromCode(BaseClass):
                 } 
         
         the answer format is as follows:
-        1.java.lang.StringBuilder.append  
-        2.java.lang.String.toCharArray
+        1. java.lang.StringBuilder.append
+        2. java.lang.String.toCharArray
         ......
     '''
         self.query += code_example

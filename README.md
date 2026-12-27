@@ -38,5 +38,5 @@ python MACAR_calculate.py --answer_dir result/MACAR/MACAR(GPT-3.5)-APIBENCH-Q.js
 Running the following command will calculate the results of MACAR (GPT-4) and GPT-4 on APIBENCH-Q or New Benchmark failure samples:
 <br> Please enter the failure sample path after "**--fail_dir**" and the MACAR path in "**--macar_dir**", as shown below.
 ``` bash        
-python fail_sample_calculate.py --fail_dir result/fail_sample/MACAR(GPT-3.5)-APIBENCH-Q-fail_samples.json --macar_dir result/MACAR/MACAR(GPT-3.5)-APIBENCH-Q.json
+python fail_sample_calculate.py --fail_dir result/fail_sample/MACAR(GPT-3.5)-APIBENCH-Q-fail_samples.json --macar_dir result/MACAR/MACAR(GPT-4)-APIBENCH-Q.json
 ```

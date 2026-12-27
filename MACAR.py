@@ -57,7 +57,15 @@ if __name__ == '__main__':
                 recommendation_list1 = future1.result()
                 agent2_answer = future2.result()
         else:
-            recommendation_list1 = agent1_answer[item]["Answer"]
+            api_answer_list = agent1_answer[item]["Answer"]
+            if isinstance(api_answer_list, str):
+                api_answer_list = api_answer_list.splitlines()
+            recommendation_list1 = ""
+            for api in api_answer_list:
+                if len(api) > 0 and api[0].isdigit():
+                    recommendation_list1 += api + "\n"
+            if not recommendation_list1:
+                recommendation_list1 = "\n".join(api_answer_list)
             agent2_answer = agent2.try_get_answer(args.tem)
 
 
