@@ -99,98 +99,52 @@ class Tool:
             text = text.replace("-", ".")
         elif "->" not in text:
             text = re.sub(r'-.*', '', text)
-        text = re.sub(r'\d+\.\s+', '', text)
+        text = re.sub(r'^\s*\d+\.\s*', '', text)
         text = re.sub(r'\s+', '', text)
         text = re.sub(r':.*$', '', text)
         # text = re.sub(r'\.\s*<.*?>', '', text)
 
         return text
 
-    @staticmethod
-    def check_constructor(method):
-        dot_split = re.split(r"\.", method)
-
-        if len(dot_split) < 2:
-            return False
-
-        if dot_split[-1] == dot_split[-2] and dot_split[-1].isupper():
-            return True
-
-        if "init" in method:
-            return True
-
-        return False
-
-    @staticmethod
-    def hit_calculate(start, end, success_rate, pos, number, hits, tmp_map):
-        for i in range(start, end):
-            if pos[i] == 0:
-                pos[i] = number
-                success_rate[i] = 1
-            else:
-                pos[i] = min(pos[i], number)
-            tmp_map[i] += hits / number
-
-        return success_rate, pos, tmp_map
+    def api_key(self, text):
+        method = self.remove_parentheses_with_args(self.remove_unnecessary_str(text))
+        owner, _, name = method.rpartition(".")
+        if owner and (name in ("<init>", "__init__") or
+                      (name and name[0].isupper() and name == owner.split(".")[-1])):
+            return owner + ".<init>"
+        return method
 
     def evaluate_(self, ground_truth, answer):
+        relevant = {self.api_key(api) for api in ground_truth}
+        relevant.discard("")
+        scores = np.zeros((3, len(self.rank)))
+        success, mrr, average_precision = scores
+        if not relevant:
+            return list(scores)
 
-        api_set = set()
-        tmp_map = np.zeros(3)
-        tmp_mrr = np.zeros(3)
-        success_rate = np.zeros(3)
-        pos = np.zeros(3)
-        hits = 0
+        # Each displayed rank has one slot, even if the model repeats a number.
+        ranked = {}
+        for line in answer:
+            match = re.match(r"^\s*(\d+)\.", line)
+            if match:
+                rank = int(match.group(1))
+                if 1 <= rank <= max(self.rank):
+                    ranked.setdefault(rank, self.api_key(line))
 
-        for api in ground_truth:
-            api = self.remove_unnecessary_str(api)
-            api = self.remove_parentheses_with_args(api)
+        hits = set()
+        for rank, api in sorted(ranked.items()):
+            if api not in relevant or api in hits:
+                continue
+            hits.add(api)
+            for i, cutoff in enumerate(self.rank):
+                if rank <= cutoff:
+                    success[i] = 1
+                    if len(hits) == 1:
+                        mrr[i] = 1 / rank
+                    average_precision[i] += len(hits) / rank
 
-            for i, tmp_api in enumerate(answer):
-                hit_flag = 0
-                # split_flag = 1
-                if len(tmp_api) == 0 or not tmp_api[0].isdigit():
-                    continue
-
-                number = int(tmp_api[0])
-                if len(tmp_api) > 1 and tmp_api[1].isdigit():
-                    number = 10
-
-                tmp_api = self.remove_unnecessary_str(tmp_api)
-                tmp_api = self.remove_parentheses_with_args(tmp_api)
-
-                if tmp_api in api_set:
-                    continue
-
-                if self.check_constructor(tmp_api) and self.check_constructor(api):
-                    hit_flag = 1
-
-                if tmp_api == api:
-                    hit_flag = 1
-
-                # for i in range(0, len(splitList) - 1):
-                #     if splitList[i] not in tmp_api:
-                #         split_flag = 0
-                # if splitList[-1] not in tmp_api:
-                #     split_flag = 0
-
-                if hit_flag:
-                    api_set.add(api)
-                    hits += 1
-                    if number <= 3:
-                        success_rate, pos, tmp_map = self.hit_calculate(0, 3, success_rate, pos, number, hits, tmp_map)
-                    elif number <= 5:
-                        success_rate, pos, tmp_map = self.hit_calculate(1, 3, success_rate, pos, number, hits, tmp_map)
-                    else:
-                        success_rate, pos, tmp_map = self.hit_calculate(2, 3, success_rate, pos, number, hits, tmp_map)
-
-        tmp_map /= len(ground_truth)
-
-        for j in range(3):
-            if pos[j]:
-                tmp_mrr[j] = max(tmp_mrr[j], 1 / pos[j])
-
-        return [success_rate, tmp_mrr, tmp_map]
+        average_precision /= len(relevant)
+        return list(scores)
 
     def print_result(self, evaluate_result, length):
         evaluate_result /= length

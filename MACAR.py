@@ -58,6 +58,8 @@ if __name__ == '__main__':
                 agent2_answer = future2.result()
         else:
             recommendation_list1 = agent1_answer[item]["Answer"]
+            if isinstance(recommendation_list1, list):
+                recommendation_list1 = "\n".join(recommendation_list1)
             agent2_answer = agent2.try_get_answer(args.tem)
 
 

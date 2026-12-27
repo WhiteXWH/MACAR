@@ -200,21 +200,26 @@ class Agent2StructCoT(BaseClass):
         if type(answer) == str:
             answer = answer.splitlines()
 
-        record = 0
-        result = str()
-        for i in range(0, len(answer)):
-            item = answer[i]
-            if "```java" in item or "```java" in item:
-                record = i + 1
+        for i, line in enumerate(answer):
+            if line.strip().lower() == "```java":
+                start = i + 1
                 break
-            elif "import" in item:
-                record = i
+        else:
+            start = 0
+            for i, line in enumerate(answer):
+                if line.strip() == "```":
+                    start = i + 1
+                    break
+                if line.lstrip().startswith("import "):
+                    start = i
+                    break
+
+        code = []
+        for line in answer[start:]:
+            if line.strip() == "```":
                 break
-
-        for i in range(record, len(answer)):
-            result += answer[i] + "\n"
-
-        return result
+            code.append(line + "\n")
+        return "".join(code)
 
 
 class Agent3ExtractApiFromCode(BaseClass):
