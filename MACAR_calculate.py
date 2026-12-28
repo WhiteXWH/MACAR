@@ -2,33 +2,62 @@ from util import dataProcess
 import argparse
 import os
 
+
+def collect_json_files(target_path):
+    if os.path.isfile(target_path):
+        return [target_path]
+    json_files = []
+    for root, _, files in os.walk(target_path):
+        for name in sorted(files):
+            if name.endswith(".json") and not name.endswith("-fail_samples.json"):
+                json_files.append(os.path.join(root, name))
+    return sorted(json_files)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--answer_dir", type=str, required=True,
-                        help="answer filepath")
-    parser.add_argument("--output_dir", type=str, required=True,
-                        help= "failure samples filepath")
+                        help="answer directory or single json filepath")
+    parser.add_argument("--output_dir", type=str, default=None,
+                        help="optional directory to save failure samples")
 
     args = parser.parse_args()
     tool = dataProcess.Tool()
-    tool.make_multilevel_directory(args.output_dir)
+    if args.output_dir is not None:
+        tool.make_multilevel_directory(args.output_dir)
 
-    dataset = tool.read_json(args.answer_dir)
-    dataset_length = len(dataset)
+    json_files = collect_json_files(args.answer_dir)
+    base_dir = args.answer_dir if os.path.isdir(args.answer_dir) else os.path.dirname(args.answer_dir)
 
-    if "APIBENCH-Q" in args.answer_dir:
-        dataset_type = "APIBENCH-Q"
-    else:
-        dataset_type = "New-Benchmark"
+    for read_path in json_files:
+        rel_path = os.path.relpath(read_path, base_dir) if base_dir else os.path.basename(read_path)
+        dataset = tool.read_json(read_path)
+        query_keys = tool.iter_query_keys(dataset)
+        dataset_length = len(query_keys)
 
-    gpt_type = args.answer_dir.split("-", 1)[-1].split(")", 1)[0]
-    pre_file_str = args.answer_dir.rsplit("/", 1)[-1].split(".json")[0]
-    fail_samples_path = f"{args.output_dir}/{pre_file_str}-fail_samples.json"
+        if dataset_length == 0:
+            print(f"[SKIP] {rel_path}: no valid query entries found.\n")
+            continue
 
-    macar_result = tool.calculate(dataset, "FinalAnswer", dataset.keys())
-    gpt_result = tool.calculate(dataset, "RecommendationList1",  dataset.keys(), fail_samples_path)
+        pre_file_str = os.path.splitext(os.path.basename(read_path))[0]
+        fail_samples_path = (
+            os.path.join(args.output_dir, f"{pre_file_str}-fail_samples.json")
+            if args.output_dir is not None
+            else None
+        )
 
-    print("-" * 20 + f"GPT-{gpt_type}-{dataset_type}" + "-" * 20)
-    tool.print_result(gpt_result, dataset_length)
-    print("-" * 20 + f"MACAR(GPT-{gpt_type})-{dataset_type}" + "-" * 20)
-    tool.print_result(macar_result, dataset_length)
+        sample_entry = dataset[query_keys[0]]
+        has_list1 = any(k in sample_entry for k in ("RecommendationList1", "NaiveApi"))
+
+        print("=" * 20 + f" {rel_path} (N={dataset_length}) " + "=" * 20)
+        if has_list1:
+            gpt_result = tool.calculate(dataset, "RecommendationList1", query_keys, fail_samples_path)
+            macar_result = tool.calculate(dataset, "FinalAnswer", query_keys)
+            print("-" * 16 + " Agent1 / NaiveApi " + "-" * 16)
+            tool.print_result(gpt_result, dataset_length)
+            print("-" * 16 + " MACAR / FinalAnswer " + "-" * 16)
+            tool.print_result(macar_result, dataset_length)
+        else:
+            single_result = tool.calculate(dataset, "FinalAnswer", query_keys, fail_samples_path)
+            tool.print_result(single_result, dataset_length)
+        print()

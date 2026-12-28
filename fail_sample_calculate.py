@@ -12,9 +12,9 @@ if __name__ == '__main__':
     tool = dataProcess.Tool()
 
     fail_samples = tool.read_json(args.fail_dir)
-    fail_samples_length = len(fail_samples)
-    fail_samples_number_set = fail_samples.keys()
     macar_gpt4 = tool.read_json(args.macar_dir)
+    fail_samples_number_set = [k for k in tool.iter_query_keys(fail_samples) if k in macar_gpt4]
+    fail_samples_length = len(fail_samples_number_set)
 
     gpt4_result = tool.calculate(macar_gpt4, "RecommendationList1", fail_samples_number_set)
     macar_gpt35_result = tool.calculate(fail_samples, "FinalAnswer", fail_samples_number_set)

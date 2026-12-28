@@ -8,6 +8,13 @@ import numpy as np
 
 class Tool:
     rank = [3, 5, 10]
+    GT_KEYS = ("GroundTruth", "Ground Truth", "APIs", "APIS")
+    ANSWER_KEY_FALLBACKS = {
+        "FinalAnswer": ("FinalAnswer", "Answer", "answer", "GPT_answer", "BIKER_answer"),
+        "Answer": ("Answer", "FinalAnswer", "answer", "GPT_answer", "BIKER_answer"),
+        "RecommendationList1": ("RecommendationList1", "NaiveApi"),
+        "NaiveApi": ("NaiveApi", "RecommendationList1"),
+    }
 
     @staticmethod
     def get_answer_from_gpt(model, query, tem):
@@ -95,8 +102,19 @@ class Tool:
         text = text.replace("[]", "")
         text = text.replace("*", "")
 
-        if re.search(r'-\s*\w+\s*\([^()]*\)', text):
-            text = text.replace("-", ".")
+        dash_match = re.match(
+            r'^(\s*\d+\.\s*)?([A-Za-z0-9_.$<>]+)\s*-\s*([A-Za-z0-9_<>]+)\s*\([^()]*\)',
+            text,
+        )
+        if dash_match:
+            prefix = dash_match.group(1) or ""
+            left_path = dash_match.group(2)
+            rhs_method = dash_match.group(3)
+            last_seg = left_path.rsplit(".", 1)[-1]
+            if last_seg == rhs_method and rhs_method[0].islower():
+                text = prefix + left_path
+            else:
+                text = prefix + left_path + "." + rhs_method
         elif "->" not in text:
             text = re.sub(r'-.*', '', text)
         text = re.sub(r'^\s*\d+\.\s*', '', text)
@@ -208,19 +226,65 @@ class Tool:
             print(f"TOP{self.rank[i]} Success Rate: {evaluate_result[0][i]}," + " " +
                   f" MRR: {evaluate_result[1][i]}, MAP: {evaluate_result[2][i]}")
 
+    @classmethod
+    def iter_query_keys(cls, data):
+        return [
+            k for k, v in data.items()
+            if isinstance(v, dict) and any(gk in v for gk in cls.GT_KEYS)
+        ]
+
+    @classmethod
+    def get_ground_truth(cls, entry):
+        for key in cls.GT_KEYS:
+            if key in entry:
+                return entry[key]
+        raise KeyError(f"No ground-truth key found in entry (tried {cls.GT_KEYS})")
+
+    @classmethod
+    def resolve_answer_key(cls, entry, answer_name):
+        if answer_name in entry:
+            return answer_name
+        for key in cls.ANSWER_KEY_FALLBACKS.get(answer_name, ()):
+            if key in entry:
+                return key
+        raise KeyError(f"No answer key found for '{answer_name}' in entry keys {list(entry.keys())}")
+
+    @staticmethod
+    def normalize_answer(answer, answer_key=None):
+        if isinstance(answer, str):
+            answer = answer.splitlines()
+        if answer_key == "BIKER_answer":
+            return [
+                re.sub(r'^Rank(\d+):(.*)$', r'\1. \2', line.strip())
+                for line in answer
+                if isinstance(line, str)
+            ]
+        normalized = []
+        for line in answer:
+            if isinstance(line, str) and re.match(r'^Rank\d+:', line.strip()):
+                normalized.append(re.sub(r'^Rank(\d+):(.*)$', r'\1. \2', line.strip()))
+            else:
+                normalized.append(line)
+        return normalized
+
     def calculate(self, data, answer_name, number_list, fail_samples_path=None):
         result = np.zeros((3, 3))
         fail_samples = dict()
 
         for item in number_list:
-            ground_truth = data[item]["GroundTruth"]
-            answer = data[item][answer_name]
+            entry = data[item]
+            if not isinstance(entry, dict) or not any(gk in entry for gk in self.GT_KEYS):
+                continue
+
+            ground_truth = self.get_ground_truth(entry)
+            key = self.resolve_answer_key(entry, answer_name)
+            answer = self.normalize_answer(entry[key], key)
 
             success_rate, mrr, _map = self.evaluate_(ground_truth, answer)
             result += success_rate, mrr, _map
 
             if not success_rate[-1]:
-                fail_samples[item] = data[item]
+                fail_samples[item] = entry
 
         if fail_samples_path is not None:
             self.write_json(fail_samples_path, fail_samples)
